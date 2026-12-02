@@ -1,6 +1,6 @@
 # MonitoraDOR
 
-Diário diário de sinais de segurança e dor (PWA), versão 2.4.1.
+Diário diário de sinais de segurança e dor (PWA), versão 2.4.2.
 
 App: https://tiago-batschauer.github.io/monitorador/
 

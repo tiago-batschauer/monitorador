@@ -820,6 +820,7 @@ function computeReport(data, start, end) {
   };
 }
 
+function rhoCell(v, n) { return isNum(v) ? `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2).replace('.', ',')}<span class="n">n=${n}</span>` : '–'; }
 function rhoTxt(v, n) { return isNum(v) ? `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2).replace('.', ',')} (n=${n})` : '–'; }
 function hypSentence(o) {
   const it = ITEM[o.id]; const parts = [];
@@ -857,7 +858,7 @@ function renderReport() {
   const name = esc(R.perfil.nome || 'Paciente');
   const wRows = R.weeks.map(w => `<tr><td>${brShort(w.ini)}–${brShort(w.fim)}</td><td>${w.n}/${w.dias}</td><td>${fmt(w.mean)}</td><td>${fmt(w.sd)}</td><td>${isNum(w.min) ? w.min + '–' + w.max : '–'}</td></tr>`).join('');
   const iRows = R.items.map(o => `<tr><td>${esc(ITEM[o.id].s)}${o.lowVar ? ' <span class="tag">pouca variação</span>' : ''}</td><td>${o.n}</td><td>${fmt(o.mean)}</td><td>${fmt(o.sd)}</td>
-    <td>${isNum(o.diff) ? (o.diff >= 0 ? '+' : '−') + fmt(Math.abs(o.diff)) : '–'}</td><td>${rhoTxt(o.rho, o.nRho)}</td><td>${rhoTxt(o.rhoLag, o.nLag)}</td></tr>`).join('');
+    <td>${isNum(o.diff) ? (o.diff >= 0 ? '+' : '−') + fmt(Math.abs(o.diff)) : '–'}</td><td>${rhoCell(o.rho, o.nRho)}</td><td>${rhoCell(o.rhoLag, o.nLag)}</td></tr>`).join('');
   const wk = R.weekly.length ? `<h3>Checagens semanais</h3><div class="scroll"><table><tr><th>Data</th><th>Respostas (0–3)</th></tr>${R.weekly.map(s => `<tr><td>${br(s.data)}</td><td style="text-align:left">${[
     ...Object.entries(s.itens).map(([id, v]) => ITEM[id] ? `${esc(ITEM[id].s)} ${v}` : '')].filter(Boolean).join(' · ')}</td></tr>`).join('')}</table></div>` : '';
   const ev = R.events.length ? `<h3>Marcadores e notas do período</h3><div class="scroll"><table><tr><th>Data</th><th>Dor</th><th style="text-align:left">Marcadores / nota</th></tr>${R.events.map(r => `<tr><td>${br(r.data)}</td><td>${isNum(r.dor) ? r.dor : '–'}</td><td style="text-align:left">${(r.tags || []).map(t => esc(TAG[t] || t)).join(', ')}${r.nota ? (r.tags.length ? ' · ' : '') + '“' + esc(r.nota) + '”' : ''}</td></tr>`).join('')}</table></div>` : '';
@@ -875,7 +876,8 @@ function renderReport() {
     <h3>Fatores (0–3) e relação com a dor</h3>
     ${R.enough ? (R.hyp.length ? `<div class="notice notice-info"><p><b>Hipóteses a explorar na consulta</b> (as 5 mais fortes com |ρ| ≥ 0,3):</p>${R.hyp.map(o => `<p>• ${esc(hypSentence(o))}</p>`).join('')}</div>` : `<p>Nenhum item mostrou associação |ρ| ≥ 0,3 com a dor neste período.</p>`)
       : `<p class="notice notice-warn">Associações com a dor aparecem a partir de ${MIN_ASSOC} dias com dor registrada no período (agora: ${R.nPain}).</p>`}
-    <div class="scroll"><table><tr><th>Item</th><th>n</th><th>Média</th><th>DP</th><th title="Média do item nos dias de dor abaixo da mediana menos a média nos dias acima">Baixa − alta dor</th><th>ρ mesmo dia</th><th>ρ dia seguinte</th></tr>${iRows}</table></div>
+    <div class="scroll"><table class="tbl-fat"><tr><th>Item</th><th>n</th><th>Média</th><th>DP</th><th>Dif.</th><th>ρ dia</th><th>ρ D+1</th></tr>${iRows}</table></div>
+    <p class="caveat"><b>Dif.</b> = média do item nos dias de dor baixa (abaixo da mediana) menos a média nos dias de dor alta. <b>ρ dia</b> = correlação com a dor do mesmo dia; <b>ρ D+1</b> = com a dor do dia seguinte; n = pares de dias usados.</p>
     <p class="caveat">${esc(CAVEAT)}</p>
     ${wk}${ev}`;
   drawReportSVG(R);
