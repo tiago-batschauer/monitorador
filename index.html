@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e2246">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MonitoraDOR">
+<title>MonitoraDOR — Diário de Dor para Pacientes</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--accent:#10B981;--accent-hover:#059669;--font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--navy-900:#081120;--navy-800:#0d1e3a;--navy-700:#142c54;--navy-gradient:linear-gradient(135deg,#091325 0%,#0e2246 55%,#18386b 100%);--green-vibrant:#10B981;--green-vibrant-glow:rgba(16,185,129,0.35);--green-gradient:linear-gradient(135deg,#10B981 0%,#059669 100%);--color-bio:#218996;--color-psico:#4459A0;--color-social:#D96F2B;--color-safe:#10B981;--color-safe-light:#ecfdf5;--color-warn:#f59e0b;--color-danger:#ef4444;--color-danger-light:#fef2f2;--bg-page:#f8fafc;--surface-card:#ffffff;--border-subtle:#edf2f7;--shadow-card:0 4px 18px rgba(15,23,42,0.04),0 1px 3px rgba(15,23,42,0.03);--shadow-card-hover:0 8px 26px rgba(15,23,42,0.07),0 2px 6px rgba(15,23,42,0.04);--radius-card:18px;--radius-sm:12px;--radius-pill:999px;}
+*{box-sizing:border-box}
+body{font-family:var(--font-family);background-color:var(--bg-page);color:#1e293b;margin:0;padding-bottom:96px;-webkit-font-smoothing:antialiased;}
+.app-header{position:sticky;top:0;z-index:40;background:var(--navy-gradient);color:#ffffff;border-bottom:1px solid rgba(255,255,255,0.08);box-shadow:0 4px 20px rgba(8,17,32,0.28);padding:14px 18px;}
+.header-content{max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.header-brand-wrap{display:flex;align-items:center;gap:12px;}
+.brand-logo-icon{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 14px rgba(16,185,129,0.25);}
+.brand-title{font-size:1.25rem;font-weight:700;color:#ffffff;letter-spacing:-0.025em;margin:0;line-height:1.15;}
+.brand-subtitle{font-size:0.74rem;color:rgba(255,255,255,0.78);margin:3px 0 0 0;font-weight:400;}
+.brand-creator{font-size:0.67rem;color:rgba(255,255,255,0.62);margin:2px 0 0 0;font-weight:400;line-height:1.25;}
+.header-badge{display:inline-flex;align-items:center;gap:5px;font-size:0.74rem;font-weight:600;background:rgba(255,255,255,0.1);color:#ffffff;border:1px solid rgba(255,255,255,0.18);border-radius:var(--radius-pill);padding:5px 12px;backdrop-filter:blur(8px);box-shadow:0 2px 8px rgba(0,0,0,0.12);white-space:nowrap;}
+.app-container{max-width:680px;margin:0 auto;padding:20px 16px;}
+.concept-card{background:var(--surface-card);border-radius:var(--radius-card);border:1px solid var(--border-subtle);padding:18px 20px;margin-bottom:22px;box-shadow:var(--shadow-card);}
+.concept-text{font-size:0.88rem;color:#334155;line-height:1.5;margin:0 0 12px 0;font-weight:400;}
+.concept-legend{display:flex;flex-wrap:wrap;gap:8px;font-size:0.74rem;color:#475569;padding-top:10px;border-top:1px solid #f1f5f9;}
+.legend-chip{display:inline-flex;align-items:center;gap:5px;background:#f8fafc;border:1px solid #e2e8f0;padding:3px 10px;border-radius:8px;font-weight:500;}
+.domain-section{margin-bottom:26px;}
+.domain-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:2px 2px;}
+.domain-indicator{width:4px;height:20px;border-radius:999px;}
+.domain-title{font-size:0.95rem;font-weight:700;letter-spacing:0.02em;margin:0;}
+.question-card{background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-card);padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow-card);transition:all 0.2s ease;}
+.question-card.answered{border-color:#cbd5e1;}
+.question-title{font-size:0.92rem;font-weight:600;color:#0f172a;margin:0 0 14px 0;line-height:1.4;}
+.scale-group{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.scale-btn{min-height:48px;padding:8px 6px;border-radius:12px;border:1px solid #e2e8f0;background:#f8fafc;color:#334155;font-size:0.73rem;font-weight:500;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;user-select:none;transition:all 0.18s cubic-bezier(0.16,1,0.3,1);text-align:center;line-height:1.15;}
+.scale-btn:active{transform:scale(0.97);}
+.scale-btn:focus-visible{outline:2px solid var(--green-vibrant);outline-offset:1px;}
+.scale-btn[data-val="3"].selected{background:#10B981;color:#ffffff;border-color:#059669;box-shadow:0 3px 10px rgba(16,185,129,0.32);font-weight:700;}
+.scale-btn[data-val="2"].selected{background:#34d399;color:#064e3b;border-color:#10b981;box-shadow:0 3px 10px rgba(52,211,153,0.32);font-weight:700;}
+.scale-btn[data-val="1"].selected{background:#f59e0b;color:#ffffff;border-color:#d97706;box-shadow:0 3px 10px rgba(245,158,11,0.32);font-weight:700;}
+.scale-btn[data-val="0"].selected{background:#ef4444;color:#ffffff;border-color:#dc2626;box-shadow:0 3px 10px rgba(239,68,68,0.32);font-weight:700;}
+.pain-card{background:var(--surface-card);border-radius:var(--radius-card);border:1px solid var(--border-subtle);padding:20px 20px;margin:22px 0 26px 0;box-shadow:var(--shadow-card);}
+.pain-header-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;}
+.pain-title{font-size:0.98rem;font-weight:700;color:#0f172a;margin:0;}
+.pain-display-val{display:flex;align-items:baseline;gap:3px;font-size:2rem;font-weight:700;line-height:1;padding:6px 16px;border-radius:12px;transition:all 0.2s ease;color:#ffffff;box-shadow:0 3px 10px rgba(0,0,0,0.12);}
+.pain-display-val span.unit{font-size:0.85rem;font-weight:500;opacity:1;}
+.pain-slider{-webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:999px;outline:none;margin:14px 0 10px 0;cursor:pointer;background:linear-gradient(to right,#10B981 0%,#84cc16 30%,#eab308 50%,#f97316 75%,#ef4444 100%);box-shadow:inset 0 1px 3px rgba(0,0,0,0.25);}
+.pain-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;border-radius:50%;background:#ffffff;border:3px solid #0f172a;box-shadow:0 2px 8px rgba(0,0,0,0.3);cursor:pointer;transition:transform 0.15s ease;}
+.pain-slider::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#ffffff;border:3px solid #0f172a;box-shadow:0 2px 8px rgba(0,0,0,0.3);cursor:pointer;}
+.pain-slider.untouched::-webkit-slider-thumb{border-color:#94a3b8;background:#f1f5f9;}
+.pain-slider.untouched{opacity:0.75;}
+.pain-labels{display:flex;justify-content:space-between;font-size:0.72rem;color:#64748b;font-weight:500;margin-top:4px;}
+.submit-container{margin-top:26px;margin-bottom:26px;}
+.submit-btn{width:100%;min-height:56px;font-size:1.0625rem;font-weight:700;font-family:inherit;border-radius:16px;border:none;background:var(--action-primary-bg);color:#ffffff;cursor:pointer;box-shadow:0 4px 16px var(--green-vibrant-glow),0 1px 2px rgba(0,0,0,0.06);transition:all 0.22s cubic-bezier(0.16,1,0.3,1);display:flex;align-items:center;justify-content:center;gap:10px;}
+.submit-btn:disabled{background:var(--action-disabled-bg);color:var(--action-disabled-text);cursor:not-allowed;box-shadow:none;opacity:1;transform:none;}
+.submit-btn:not(:disabled):active{transform:scale(0.985);}
+.missing-hint{text-align:center;font-size:0.8rem;color:#64748b;margin-top:10px;font-weight:500;}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:68px;background:#ffffff;border-top:1px solid #edf2f7;display:flex;justify-content:space-around;align-items:center;z-index:50;box-shadow:0 -4px 20px rgba(15,23,42,0.05);padding-bottom:env(safe-area-inset-bottom);}
+.nav-btn{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:transparent;border:none;color:#64748b;font-size:0.74rem;font-weight:500;font-family:inherit;cursor:pointer;transition:all 0.18s ease;text-decoration:none;padding:0;position:relative;}
+.nav-btn::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%) scaleX(0);width:28px;height:3px;border-radius:0 0 4px 4px;background:var(--green-vibrant);box-shadow:0 1px 6px var(--green-vibrant);transition:transform 0.22s ease;}
+.nav-btn.active{color:#047857;font-weight:700;}
+.nav-btn.active::before{transform:translateX(-50%) scaleX(1);}
+.nav-btn svg{width:22px;height:22px;stroke-width:1.8;transition:transform 0.18s ease,stroke 0.18s ease;}
+.nav-btn.active svg{stroke:var(--green-vibrant);transform:translateY(-1px);}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-120%);background:#0f172a;color:#ffffff;padding:12px 22px;border-radius:var(--radius-pill);font-size:0.88rem;font-weight:500;box-shadow:0 12px 28px rgba(15,23,42,0.3);z-index:200;display:flex;align-items:center;gap:8px;transition:transform 0.28s cubic-bezier(0.16,1,0.3,1),opacity 0.28s ease;opacity:0;max-width:90%;text-align:center;pointer-events:none;border:1px solid rgba(255,255,255,0.1);}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+.tab-pane{display:none;}
+.tab-pane.active{display:block;animation:fadeIn 0.22s ease-in-out;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+.dash-card{background:var(--surface-card);border-radius:var(--radius-card);border:1px solid var(--border-subtle);padding:20px;margin-bottom:20px;box-shadow:var(--shadow-card);}
+.dash-header-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;}
+.dash-title{font-size:1.05rem;font-weight:700;color:#0f172a;margin:0;letter-spacing:-0.015em;}
+.dash-sub{font-size:0.78rem;color:#64748b;margin:3px 0 0 0;}
+.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;}
+.stat-box{background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-card);padding:14px 16px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-card);}
+.stat-icon{font-size:1.7rem;line-height:1;}
+.stat-val{font-size:1.35rem;font-weight:700;color:#0f172a;line-height:1.1;}
+.stat-label{font-size:0.73rem;color:#64748b;font-weight:500;}
+.cross-trend-card{background:#eff6ff;border:1px solid #bfdbfe;border-radius:var(--radius-card);padding:14px 18px;margin-bottom:18px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 10px rgba(30,64,175,0.04);animation:fadeIn 0.22s ease-in-out;}
+.cross-trend-icon{width:34px;height:34px;border-radius:50%;background:#dbeafe;color:#1e40af;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cross-trend-text{font-size:0.88rem;font-weight:500;color:#1e3a8a;line-height:1.45;margin:0;}
+.dim-attention-badge{display:inline-flex;align-items:center;font-size:0.65rem;font-weight:700;padding:2px 8px;border-radius:6px;border:1px solid currentColor;background:#ffffff;white-space:nowrap;text-transform:lowercase;letter-spacing:0.02em;}
+.dims-alert-card{background:#fff8f5;border:1px solid #fed7aa;border-radius:var(--radius-card);padding:20px;margin-bottom:20px;box-shadow:0 4px 16px rgba(234,88,12,0.05);}
+.dims-title{font-size:0.98rem;font-weight:700;color:#9a3412;margin:0 0 6px 0;display:flex;align-items:center;gap:8px;}
+.dims-list{margin:14px 0;display:flex;flex-direction:column;gap:9px;}
+.dim-item{background:#ffffff;border:1px solid #fed7aa;border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 1px 3px rgba(0,0,0,0.02);}
+.dim-item-left{display:flex;align-items:center;gap:10px;flex:1;}
+.dim-badge{font-size:0.8125rem;font-weight:600;padding:3px 8px;border-radius:6px;color:#ffffff;white-space:nowrap;}
+.dim-name{font-size:0.84rem;font-weight:600;color:#1e293b;line-height:1.3;}
+.dim-score{font-size:0.85rem;font-weight:700;color:#c2410c;white-space:nowrap;}
+.dims-clinical-note{font-size:0.82rem;color:#7c2d12;line-height:1.5;margin:12px 0 0 0;background:rgba(254,215,170,0.45);padding:12px 14px;border-radius:12px;}
+.history-card{background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-card);padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow-card);transition:all 0.15s ease;}
+.history-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;}
+.history-date{font-weight:700;font-size:0.95rem;color:#0f172a;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.history-date small{font-weight:500;font-size:0.75rem;color:#059669;}
+.pain-badge{display:inline-flex;align-items:center;gap:4px;font-size:0.78rem;font-weight:700;padding:4px 12px;border-radius:var(--radius-pill);color:#ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.1);white-space:nowrap;}
+.mini-matrix{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding-top:6px;}
+.mini-bar{height:24px;border-radius:4px;display:flex;align-items:flex-end;background:#f1f5f9;overflow:hidden;position:relative;}
+.mini-bar-fill{width:100%;border-radius:4px;}
+.history-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.export-btn{display:inline-flex;align-items:center;gap:7px;background:#ffffff;border:1px solid #d1d5db;border-radius:12px;padding:9px 16px;font-size:0.82rem;font-weight:600;color:#334155;font-family:inherit;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.04);transition:all 0.15s ease;}
+.export-btn-secondary{background:#ecfdf5;border-color:#a7f3d0;color:#065f46;}
+.history-danger-zone{display:flex;justify-content:flex-end;margin-bottom:18px;}
+.delete-btn{display:inline-flex;align-items:center;gap:5px;background:transparent;border:1px solid #fecaca;border-radius:9px;padding:6px 12px;font-size:0.74rem;font-weight:500;font-family:inherit;color:#dc2626;cursor:pointer;transition:all 0.15s ease;opacity:1;}
+.app-footer{text-align:center;padding:28px 16px 16px;margin-top:20px;border-top:1px solid #e2e8f0;}
+.footer-creator{font-size:0.8125rem;color:#64748b;margin:0 0 4px 0;line-height:1.45;}
+.footer-crefito{font-size:0.8125rem;color:#64748b;margin:0 0 10px 0;font-weight:500;}
+.footer-instagram{display:inline-flex;align-items:center;gap:6px;font-size:0.75rem;color:#475569;text-decoration:none;font-weight:600;padding:5px 12px;border-radius:999px;background:#ffffff;border:1px solid #e2e8f0;box-shadow:0 1px 3px rgba(0,0,0,0.03);transition:all 0.15s ease;}
+.footer-instagram svg{stroke:currentColor;}
+.empty-state{text-align:center;padding:44px 20px;background:var(--surface-card);border-radius:var(--radius-card);border:1px dashed #cbd5e1;margin:20px 0;}
+.empty-icon{font-size:2.6rem;margin-bottom:10px;}
+.empty-title{font-size:1.05rem;font-weight:700;color:#0f172a;margin:0 0 8px 0;}
+.empty-desc{font-size:0.86rem;color:#64748b;max-width:380px;margin:0 auto 18px auto;line-height:1.5;}
+.modal-overlay{position:fixed;inset:0;background:rgba(8,17,32,0.65);backdrop-filter:blur(4px);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity 0.22s ease;overflow-y:auto;}
+.modal-overlay.show{opacity:1;pointer-events:auto;}
+.modal-box{background:#ffffff;border-radius:22px;max-width:420px;width:100%;padding:28px 24px 24px;box-shadow:0 24px 48px -12px rgba(8,17,32,0.35);text-align:center;box-sizing:border-box;border:1px solid rgba(255,255,255,0.6);}
+.modal-icon-wrap{width:56px;height:56px;border-radius:50%;background:#fef2f2;color:#ef4444;display:flex;align-items:center;justify-content:center;margin:0 auto 16px auto;border:1px solid #fee2e2;}
+.modal-title{font-size:1.2rem;font-weight:700;margin:0 0 10px 0;color:var(--navy-800);letter-spacing:-0.015em;}
+.modal-desc{font-size:0.88rem;color:#475569;margin:0 0 22px 0;line-height:1.5;text-align:left;}
+.modal-actions{display:flex;flex-direction:column;gap:10px;}
+.modal-btn-keep{min-height:48px;border-radius:14px;border:none;background:var(--action-primary-bg);color:#ffffff;font-size:0.92rem;font-weight:700;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 14px var(--green-vibrant-glow);transition:all 0.18s ease;}
+.modal-btn-delete{min-height:48px;border-radius:14px;border:1px solid #dc2626;background:#ffffff;color:#dc2626;font-size:0.86rem;font-weight:600;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background-color 0.15s,border-color 0.15s;}
+.onboarding-box{background:#ffffff;border-radius:20px;max-width:440px;width:100%;padding:28px 24px 24px;box-shadow:0 20px 48px -10px rgba(8,17,32,0.32),0 4px 16px rgba(15,23,42,0.08);text-align:center;box-sizing:border-box;border:1px solid rgba(255,255,255,0.85);animation:modalScaleIn 0.24s cubic-bezier(0.16,1,0.3,1);margin:auto;}
+@keyframes modalScaleIn{from{transform:scale(0.95);opacity:0;}to{transform:scale(1);opacity:1;}}
+.onboarding-icon-wrap{width:52px;height:52px;border-radius:50%;background:#ecfdf5;color:#059669;display:flex;align-items:center;justify-content:center;margin:0 auto 16px auto;border:1px solid #a7f3d0;box-shadow:0 2px 10px rgba(16,185,129,0.15);}
+.onboarding-title{font-size:1.25rem;font-weight:700;margin:0 0 12px 0;color:var(--navy-800);letter-spacing:-0.015em;}
+.onboarding-desc{font-size:0.87rem;color:#475569;margin:0 0 22px 0;line-height:1.55;text-align:left;}
+.onboarding-actions{display:flex;flex-direction:column;gap:10px;}
+.onboarding-btn-ack{width:100%;min-height:50px;font-size:0.98rem;font-weight:700;font-family:inherit;border-radius:14px;border:none;background:var(--action-primary-bg);color:#ffffff;cursor:pointer;box-shadow:0 4px 16px var(--green-vibrant-glow);transition:all 0.18s cubic-bezier(0.16,1,0.3,1);display:flex;align-items:center;justify-content:center;}
+.onboarding-btn-ack:active{transform:scale(0.985);}
+.footer-notice-divider{width:48px;height:1px;background:#e2e8f0;margin:14px auto 12px;}
+.footer-disclaimer{font-size:0.8125rem;line-height:1.48;color:#64748b;max-width:520px;margin:0 auto;text-align:center;}
+
+/* ---- Acréscimos v2 (mesmos tokens de cor e tipografia) ---- */
+.bottom-nav .nav-btn span{white-space:nowrap}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{min-height:40px;padding:8px 14px;border-radius:var(--radius-pill);border:1px solid #e2e8f0;background:#f8fafc;color:#334155;font-size:0.8rem;font-weight:600;font-family:inherit;cursor:pointer;}
+.chip.selected{background:#ecfdf5;border-color:#10B981;color:#065f46;}
+.date-card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.date-card .lbl{font-size:0.82rem;font-weight:700;color:#0f172a;}
+.notice{border-radius:var(--radius-card);padding:14px 16px;margin-bottom:16px;font-size:0.84rem;line-height:1.5;border:1px solid;}
+.notice p{margin:0 0 8px 0}.notice p:last-child{margin-bottom:0}
+.notice-info{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a;}
+.notice-warn{background:#fffbeb;border-color:#fde68a;color:#78350f;}
+.notice-alert{background:#fef2f2;border-color:#fecaca;color:#7f1d1d;}
+.notice-safe{background:#ecfdf5;border-color:#a7f3d0;color:#065f46;}
+.notice .export-btn{margin-top:8px}
+.text-input,.text-area,.select-input{width:100%;font-family:inherit;font-size:16px;color:#0f172a;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;background:#fff;}
+.text-area{min-height:64px;resize:vertical}
+.text-input:focus,.text-area:focus,.select-input:focus{outline:2px solid var(--green-vibrant);outline-offset:1px;}
+.field{margin-bottom:14px}.field label{display:block;font-size:0.8rem;font-weight:600;color:#334155;margin-bottom:6px}
+.field .help{font-size:0.74rem;color:#64748b;margin-top:5px;line-height:1.45}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:0.84rem;}
+.set-row:last-child{border-bottom:none}
+.set-row .select-input{width:auto;min-width:150px;font-size:14px;padding:8px 10px}
+.status-list{list-style:none;padding:0;margin:0 0 12px 0;font-size:0.82rem;color:#334155}
+.status-list li{padding:6px 0;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;gap:10px}
+.status-list li b{font-weight:600}
+.ok{color:#059669}.warn{color:#b45309}
+.bar-list{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:0.82rem}
+.bar-name{font-weight:600;color:#1e293b;line-height:1.3}
+.bar-track{grid-column:1/-1;height:8px;border-radius:999px;background:#f1f5f9;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px}
+.bar-val{text-align:right;font-weight:700;color:#334155;white-space:nowrap}
+.mini-progress{height:10px;border-radius:999px;background:#f1f5f9;overflow:hidden;margin-top:8px}
+.mini-progress>div{height:100%;background:var(--green-gradient)}
+.tag{display:inline-flex;font-size:0.7rem;font-weight:600;padding:2px 8px;border-radius:6px;background:#f1f5f9;color:#334155;margin:2px 4px 0 0}
+.tag-retro{background:#fffbeb;color:#92400e}
+.hist-note{font-size:0.8rem;color:#475569;margin-top:8px;font-style:italic}
+.weekly-card{border:1px solid #c5cced;background:#f8f9fe}
+.psfs-row{margin-bottom:12px}
+.psfs-row .lbl{font-size:0.86rem;font-weight:600;color:#0f172a;margin-bottom:6px;display:flex;justify-content:space-between}
+.psfs-scale{display:grid;grid-template-columns:repeat(11,1fr);gap:3px}
+.psfs-scale button{min-height:40px;border-radius:8px;border:1px solid #e2e8f0;background:#f8fafc;font-family:inherit;font-size:0.78rem;font-weight:600;color:#334155;cursor:pointer;padding:0}
+.psfs-scale button.selected{background:#4459A0;color:#fff;border-color:#4459A0}
+.report{font-size:0.84rem;color:#1e293b}
+.report h3{font-size:0.98rem;margin:18px 0 8px}
+.report table{width:100%;border-collapse:collapse;font-size:0.78rem}
+.report th,.report td{border-bottom:1px solid #edf2f7;padding:6px 4px;text-align:right;vertical-align:top}
+.report th:first-child,.report td:first-child{text-align:left}
+.report th{color:#64748b;font-weight:600}
+.report .scroll{overflow-x:auto}
+.report .caveat{font-size:0.76rem;color:#64748b;line-height:1.5}
+.pro-head{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.pro-head .field{margin:0;flex:1;min-width:130px}
+.btn-col{display:flex;flex-direction:column;gap:9px}
+.btn-col .export-btn{width:100%;justify-content:center;min-height:44px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Exercício: combinado e pergunta de dor */
+.ex-plan{font-size:0.8rem;color:#135861;background:#eef8f9;border:1px solid #b2dde2;border-radius:10px;padding:8px 12px;margin:-6px 0 12px;line-height:1.45}
+.ex-follow{margin-top:12px;padding-top:12px;border-top:1px solid #f1f5f9;font-size:0.84rem;font-weight:600;color:#0f172a;display:flex;flex-direction:column;gap:8px}
+@media print{body{padding-bottom:0;background:#ffffff;}.app-header,.bottom-nav,.submit-container,.export-btn,.history-actions-group{display:none !important;}}
+
+
+/* =====================================================================
+   v2.4 — Tokens da Etapa 3 (Guia de UI) e componentes da Etapa 2 (UX)
+   ===================================================================== */
+:root{
+  --brand-green:#10B981;--brand-green-glow:rgba(16,185,129,0.35);
+  --domain-bio:#218996;--domain-bio-strong:#1a7480;--domain-psico:#4459A0;--domain-psico-strong:#4459A0;--domain-social:#D96F2B;--domain-social-strong:#b4561a;
+  --text-primary:#0f172a;--text-body:#334155;--text-secondary:#475569;--text-muted:#64748b;
+  --surface-page:#f8fafc;--surface-sunken:#f1f5f9;
+  --action-primary-bg:#047857;--action-primary-bg-pressed:#065f46;--action-disabled-bg:#e2e8f0;--action-disabled-text:#475569;--action-destructive:#dc2626;
+  --select-bg:#142c54;--select-text:#ffffff;--border-control:#8492a6;--focus-ring:#142c54;--focus-ring-on-dark:#10B981;
+  --pain-gradient:linear-gradient(to right,#10B981 0%,#84cc16 30%,#eab308 50%,#f97316 75%,#ef4444 100%);
+  --radius-input:16px;--radius-read:20px;--radius-control:12px;
+  --shadow-read:0 1px 2px rgba(15,23,42,0.04),0 4px 16px rgba(15,23,42,0.05);
+  --shadow-action:0 4px 16px var(--brand-green-glow);
+}
+:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px;}
+.app-header :focus-visible{outline-color:var(--focus-ring-on-dark);}
+.submit-btn{box-shadow:var(--shadow-action);}
+.submit-btn:not(:disabled):active{background:var(--action-primary-bg-pressed);}
+.modal-btn-delete:disabled{border-color:#e2e8f0;color:var(--action-disabled-text);background:var(--surface-sunken);cursor:not-allowed;}
+/* Leitura (Painel): cartões elevados, raio 20 */
+#tab-painel .dash-card,#tab-painel .stat-box{border-radius:var(--radius-read);box-shadow:var(--shadow-read);}
+.dom-bio{background:var(--domain-bio);}.dom-psico{background:var(--domain-psico);}.dom-social{background:var(--domain-social);}
+.bar-ends{display:flex;justify-content:space-between;font-size:0.8125rem;color:var(--text-secondary);font-weight:500;margin:0 0 8px;}
+.bar-row{grid-template-columns:1fr;}
+.bar-note{font-weight:500;color:var(--text-secondary);}
+.bar-track{height:10px;}
+.role-card{display:flex;gap:10px;align-items:flex-start;}
+.role-ico{font-weight:700;line-height:1.5;flex-shrink:0;}
+.notice a{color:inherit;font-weight:700;}
+
+/* Registrar: fluxo de uma pergunta por tela (entrada de dados: plano, raio 16, sem sombra) */
+.flow{max-width:560px;margin:0 auto;}
+.flow-top{margin-bottom:16px;}
+.flow-date{font-size:0.875rem;color:var(--text-body);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:10px;}
+.link-btn{background:none;border:none;padding:10px 4px;min-height:44px;font:inherit;font-weight:600;color:var(--select-bg);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+.flow-progress{height:6px;border-radius:999px;background:var(--surface-sunken);overflow:hidden;}
+.flow-progress>div{height:100%;background:var(--select-bg);border-radius:999px;transition:width .2s ease;}
+.flow-count{font-size:0.8125rem;color:var(--text-secondary);margin:8px 0 0;font-weight:500;}
+.flow-intro{font-size:1rem;color:var(--text-body);margin:0 0 12px;}
+.flow-card{background:var(--surface-card);border:1px solid #e2e8f0;border-radius:var(--radius-input);padding:20px 16px;margin-bottom:16px;box-shadow:none;}
+.flow-q{font-size:1.25rem;font-weight:700;line-height:1.3;color:var(--text-primary);margin:0 0 24px;outline:none;}
+.flow-q:focus-visible{outline:3px solid var(--focus-ring);outline-offset:4px;border-radius:6px;}
+.flow-help{font-size:0.9375rem;color:var(--text-secondary);margin:-12px 0 16px;line-height:1.5;}
+.opt-list{display:flex;flex-direction:column;gap:12px;}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 16px;border-radius:var(--radius-input);border:1px solid var(--border-control);background:var(--surface-card);color:var(--text-primary);font:600 1rem/1.3 var(--font-family);text-align:left;cursor:pointer;transition:background-color .15s,border-color .15s;-webkit-tap-highlight-color:transparent;}
+.opt:active{background:var(--surface-sunken);transform:scale(0.98);}
+.opt.selected{background:var(--select-bg);border:2px solid var(--select-bg);color:var(--select-text);}
+.opt.locked{pointer-events:none;}
+.opt-emo{font-size:1.25rem;line-height:1;min-width:2.2em;}
+.opt-lbl{flex:1;}
+.opt-check{width:22px;height:22px;flex-shrink:0;}
+.opt.selected .opt-check{background:no-repeat center/22px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");}
+.opt-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.ex-follow{margin-top:20px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:1rem;font-weight:600;color:var(--text-primary);display:flex;flex-direction:column;gap:12px;}
+.pain-pick{display:flex;flex-direction:column;gap:14px;}
+.pain-big{align-self:center;display:flex;align-items:baseline;gap:4px;font-size:2rem;font-weight:700;line-height:1;padding:10px 20px;border-radius:14px;background:var(--surface-sunken);color:var(--text-secondary);min-width:96px;justify-content:center;}
+.pain-big span{font-size:0.875rem;font-weight:500;}
+.pain-grid{display:grid;grid-template-columns:repeat(6,minmax(48px,1fr));gap:8px;}
+.pain-btn{min-height:48px;border-radius:var(--radius-control);border:1px solid var(--border-control);background:var(--surface-card);color:var(--text-primary);font:600 1.0625rem/1 var(--font-family);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.pain-btn:active{background:var(--surface-sunken);transform:scale(0.96);}
+.pain-btn.selected{border:2px solid var(--text-primary);font-weight:700;}
+.pain-btn.locked{pointer-events:none;}
+.pain-strip{height:6px;border-radius:999px;background:var(--pain-gradient);}
+.pain-anchors{display:flex;justify-content:space-between;gap:12px;font-size:0.8125rem;color:var(--text-secondary);font-weight:500;}
+.pain-anchors span:last-child{text-align:right;}
+.flow-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 32px;}
+.nav-link{background:none;border:none;min-height:48px;padding:0 8px;font:600 1rem var(--font-family);color:var(--text-secondary);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+.nav-next{min-height:48px;padding:0 22px;border-radius:14px;border:none;background:var(--select-bg);color:#fff;font:700 1rem var(--font-family);cursor:pointer;}
+.rev-list{display:flex;flex-direction:column;}
+.rev-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:10px 4px;border:none;border-bottom:1px solid #e2e8f0;background:none;font:inherit;text-align:left;cursor:pointer;color:var(--text-primary);}
+.rev-row:last-child{border-bottom:none;}
+.rev-lbl{font-weight:600;font-size:0.9375rem;}
+.rev-val{font-size:0.9375rem;color:var(--text-body);text-align:right;}
+.rev-row.missing .rev-val{color:var(--text-secondary);font-style:italic;}
+.save-motive{text-align:center;font-size:0.9375rem;color:var(--text-secondary);margin:0 0 10px;font-weight:500;}
+.done-card{text-align:center;}
+.done-card .flow-q{margin-bottom:8px;}
+.done-card .flow-help{margin:0;}
+.done-icon{width:56px;height:56px;border-radius:50%;background:#ecfdf5;color:#047857;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;}
+.btn-col .submit-btn{margin:0;}
+.btn-col .link-btn{align-self:center;}
+
+/* Histórico */
+.week-head{font-size:0.875rem;font-weight:700;color:var(--text-secondary);margin:20px 0 10px;text-transform:none;}
+.week-empty{font-size:0.875rem;color:var(--text-secondary);margin:0 0 12px;}
+.history-card.weekly{border-color:#c5cced;}
+.wk-lbl{color:var(--domain-psico)!important;}
+.history-date small.wd{color:var(--text-muted);}
+.hist-weekly{font-size:0.875rem;color:var(--text-secondary);line-height:1.6;}
+.tag{font-size:0.8125rem;}
+.tag-warn{background:#fffbeb;color:#78350f;}
+.send-card .submit-btn{margin:0;}
+.more-opts{margin-top:8px;}
+.more-opts summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--text-secondary);font-size:0.9375rem;}
+
+/* Exclusão: confirmação e Desfazer */
+.check-row{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:0.9375rem;color:var(--text-body);margin:0 0 18px;cursor:pointer;line-height:1.45;}
+.check-row input{width:22px;height:22px;flex-shrink:0;margin-top:1px;accent-color:var(--select-bg);}
+.undo-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));z-index:210;background:var(--navy-800);color:#fff;border-radius:14px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:12px;font-size:0.9375rem;box-shadow:0 12px 28px rgba(15,23,42,0.3);max-width:calc(100% - 24px);}
+.undo-bar[hidden]{display:none;}
+.undo-btn{background:#fff;color:var(--navy-800);border:none;border-radius:10px;min-height:40px;padding:0 14px;font:700 0.9375rem var(--font-family);cursor:pointer;}
+.undo-btn[hidden]{display:none;}
+
+/* Telas pequenas */
+@media (max-width:359px){
+  .app-container{padding:16px 12px;}
+  .pain-grid{grid-template-columns:repeat(4,1fr);}
+  .header-badge{display:none;}
+}
+@media (min-width:430px){.app-container{padding-left:20px;padding-right:20px;}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important;}
+  .opt:active,.pain-btn:active,.submit-btn:not(:disabled):active,.scale-btn:active{transform:none!important;}
+}
+/* Hover só com ponteiro fino: no celular o hover "gruda" e parece seleção */
+@media (hover:hover) and (pointer:fine){
+.scale-btn:hover{background:#ffffff;border-color:#cbd5e1;}
+.pain-slider::-webkit-slider-thumb:hover,.pain-slider::-webkit-slider-thumb:active{transform:scale(1.15);}
+.submit-btn:hover:not(:disabled){box-shadow:0 6px 22px rgba(16,185,129,0.45);}
+.export-btn:hover{background:#f8fafc;border-color:#94a3b8;}
+.export-btn-secondary:hover{background:#d1fae5;border-color:#6ee7b7;color:#047857;}
+.delete-btn:hover{background:#fef2f2;opacity:1;border-color:#f87171;}
+.footer-instagram:hover{color:#c13584;border-color:#fbcfe8;background:#fdf2f8;box-shadow:0 2px 8px rgba(193,53,132,0.12);}
+.modal-btn-keep:hover{box-shadow:0 6px 18px rgba(16,185,129,0.45);}
+.modal-btn-delete:hover{background:#fef2f2;border-color:#f87171;}
+.onboarding-btn-ack:hover{box-shadow:0 6px 20px rgba(16,185,129,0.45);}
+.opt:not(.selected):hover,.pain-btn:not(.selected):hover{background:var(--surface-page);border-color:var(--text-muted);}
+.submit-btn:not(:disabled):hover{background:var(--action-primary-bg-pressed);}
+}
+@media (max-width:359px){.stats-row{grid-template-columns:1fr;gap:10px;}.stat-box{padding:12px 14px;}}
+
+/* v2.4.1 — correções da homologação: texto ampliado e telas estreitas */
+.app-header{position:relative;}
+.nav-btn span{font-size:min(0.74rem,13px);max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+.history-card-header{flex-wrap:wrap;}
+
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="header-content">
+    <div class="header-brand-wrap">
+      <div class="brand-logo-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <line x1="4" y1="12" x2="4" y2="12" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+          <line x1="8" y1="8" x2="8" y2="16" stroke="#10B981" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="12" y1="4" x2="12" y2="20" stroke="#10B981" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="16" y1="7" x2="16" y2="17" stroke="#10B981" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="20" y1="10" x2="20" y2="14" stroke="#10B981" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">MonitoraDOR</h1>
+        <p class="brand-subtitle">Sua segurança, registrada todos os dias</p>
+        <p class="brand-creator">Criado por Tiago Batschauer, MSc — Fisioterapeuta, Biólogo e Neurocientista</p>
+      </div>
+    </div>
+    <div class="header-badge" title="Dias com registro nos últimos 14 dias">
+      <span id="header-consistency">0/14 dias</span>
+    </div>
+  </div>
+</header>
+
+<main class="app-container">
+
+  <!-- ===================== REGISTRAR ===================== -->
+  <section id="tab-registrar" class="tab-pane active" aria-labelledby="nav-reg">
+    <div id="notices-registrar"></div>
+    <div id="flow" class="flow" aria-live="off"></div>
+  </section>
+
+  <!-- ===================== PAINEL ===================== -->
+  <section id="tab-painel" class="tab-pane" aria-labelledby="nav-painel">
+    <div id="notices-painel"></div>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-icon">📅</div>
+        <div>
+          <div id="dash-consistency" class="stat-val">0 de 14</div>
+          <div class="stat-label">dias registrados nas últimas 2 semanas</div>
+        </div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-icon">📋</div>
+        <div>
+          <div id="dash-total" class="stat-val">0</div>
+          <div class="stat-label">registros no total</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="dash-focus"></div>
+    <div id="dash-week"></div>
+
+    <div class="dash-card">
+      <div class="dash-header-row">
+        <div>
+          <h2 class="dash-title">Sua dor nas últimas 4 semanas</h2>
+          <p class="dash-sub">Cada ponto é um dia. Espaço vazio = dia sem registro. Toque no gráfico para ver o dia.</p>
+        </div>
+      </div>
+      <svg id="pain-trend-svg" viewBox="0 0 320 210" style="display:block;max-width:100%;overflow:visible" role="img" aria-label="Gráfico da dor nas últimas 4 semanas"></svg>
+    </div>
+
+    <div id="dash-psfs"></div>
+  </section>
+
+  <!-- ===================== HISTÓRICO ===================== -->
+  <section id="tab-historico" class="tab-pane" aria-labelledby="nav-hist">
+    <div class="history-toolbar">
+      <div>
+        <span style="font-size: 0.85rem; font-weight: 700; color: #374151;">Seus registros</span>
+        <div style="font-size: 0.72rem; color: #6b7280;" id="hist-count-label">0 registros</div>
+      </div>
+    </div>
+    <div class="dash-card send-card">
+      <button type="button" id="send-btn" class="submit-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        Enviar ao fisioterapeuta
+      </button>
+      <p class="dash-sub" style="margin-top:10px">Escolha o WhatsApp ou e-mail do seu fisioterapeuta. Vai um PDF para ler e um arquivo de dados.</p>
+      <details class="more-opts">
+        <summary>Mais opções</summary>
+        <div class="btn-col" style="margin-top:10px">
+          <button type="button" id="export-csv-btn" class="export-btn">Baixar planilha (CSV)</button>
+          <button type="button" id="hist-backup-btn" class="export-btn">Salvar cópia no celular</button>
+        </div>
+      </details>
+    </div>
+    <div id="history-list"></div>
+  </section>
+
+  <!-- ===================== AJUSTES (paciente) ===================== -->
+  <section id="tab-ajustes" class="tab-pane" aria-labelledby="nav-aj">
+    <div class="dash-card">
+      <h2 class="dash-title" style="margin-bottom:12px">Seu nome</h2>
+      <div class="field">
+        <label for="cfg-nome">Nome ou iniciais</label>
+        <input id="cfg-nome" class="text-input" maxlength="40" autocomplete="off">
+        <div class="help">Aparece no arquivo e no relatório, para o fisioterapeuta saber de quem é.</div>
+      </div>
+    </div>
+
+    <div class="dash-card">
+      <h2 class="dash-title" style="margin-bottom:6px">Lembrete diário</h2>
+      <p class="dash-sub" style="margin-bottom:14px">O lembrete mais confiável é um evento repetido no calendário do seu celular.</p>
+      <div class="field">
+        <label for="cfg-hora">Horário</label>
+        <input id="cfg-hora" type="time" class="text-input" value="21:00">
+      </div>
+      <div class="field">
+        <label for="cfg-ancora">Vou registrar logo depois de…</label>
+        <input id="cfg-ancora" class="text-input" maxlength="60" placeholder="Ex.: escovar os dentes à noite">
+        <div class="help">Ligar o registro a algo que você já faz todo dia ajuda a criar o hábito.</div>
+      </div>
+      <button type="button" class="export-btn export-btn-secondary" id="ics-btn" style="width:100%;justify-content:center;min-height:44px">Adicionar lembrete ao calendário</button>
+    </div>
+
+    <div class="dash-card">
+      <h2 class="dash-title" style="margin-bottom:12px">Seus dados</h2>
+      <div id="storage-status"></div>
+      <div class="btn-col">
+        <button type="button" class="export-btn export-btn-secondary" id="backup-btn">Salvar cópia de segurança</button>
+        <label class="export-btn" style="width:100%;justify-content:center;min-height:44px">
+          Restaurar uma cópia
+          <input type="file" id="restore-input" accept=".json,application/json" class="sr-only">
+        </label>
+      </div>
+      <p class="dash-sub" style="margin-top:10px">Restaurar junta a cópia com o que já existe neste celular. Nada é apagado.</p>
+    </div>
+
+    <div class="dash-card">
+      <h2 class="dash-title" style="margin-bottom:6px">Recebi um código do meu fisioterapeuta</h2>
+      <p class="dash-sub" style="margin-bottom:12px">Cole o código que seu fisioterapeuta enviou. O app se ajusta ao seu tratamento.</p>
+      <textarea id="code-in" class="text-area" placeholder="MDOR-..." autocomplete="off" spellcheck="false"></textarea>
+      <button type="button" class="export-btn export-btn-secondary" id="code-apply-btn" style="width:100%;justify-content:center;min-height:44px;margin-top:8px">Aplicar código</button>
+    </div>
+
+    <div class="history-danger-zone" style="justify-content:space-between">
+      <button type="button" class="delete-btn" id="fisio-open-btn" style="color:#475569;border-color:#e2e8f0">Área do fisioterapeuta</button>
+      <button type="button" class="delete-btn" id="open-delete-btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        Apagar meus dados
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================== ÁREA DO FISIOTERAPEUTA (código) ===================== -->
+  <section id="tab-fisio" class="tab-pane">
+    <div id="fisio-lock" class="dash-card">
+      <h2 class="dash-title" style="margin-bottom:6px">Área do fisioterapeuta</h2>
+      <p class="dash-sub" style="margin-bottom:14px">Digite o código de 4 dígitos.</p>
+      <input id="fisio-pin" class="text-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="letter-spacing:0.4em;text-align:center;font-size:20px">
+      <div class="btn-col" style="margin-top:10px">
+        <button type="button" class="export-btn export-btn-secondary" id="fisio-unlock-btn">Entrar</button>
+        <button type="button" class="export-btn" onclick="switchTab('ajustes')">Voltar</button>
+      </div>
+    </div>
+
+    <div id="fisio-body" style="display:none">
+      <div class="dash-card">
+        <div class="dash-header-row">
+          <h2 class="dash-title">Configuração do paciente</h2>
+          <button type="button" class="export-btn" onclick="lockFisio()">Sair</button>
+        </div>
+        <div class="field">
+          <label for="cfg-consulta">Data da última consulta</label>
+          <input id="cfg-consulta" type="date" class="text-input">
+          <div class="help">O relatório cobre o período desde essa data.</div>
+        </div>
+        <div class="field">
+          <label for="cfg-corte">Ponto de corte da dor durante o exercício (0–10)</label>
+          <input id="cfg-corte" type="number" min="1" max="9" step="1" class="text-input" value="4">
+          <div class="help">Usado na pergunta "A dor passou de … em algum momento do exercício?".</div>
+        </div>
+        <div class="field">
+          <label>Foco das próximas semanas (até 2)</label>
+          <div class="chip-row" id="cfg-focos"></div>
+        </div>
+        <div class="field">
+          <label>Com que frequência perguntar cada item</label>
+          <div id="cfg-modos"></div>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <h2 class="dash-title" style="margin-bottom:6px">Código de configuração (teleconsulta)</h2>
+        <p class="dash-sub" style="margin-bottom:12px">Gera um código com a configuração acima. Envie ao paciente; ele cola em Ajustes → "Recebi um código do meu fisioterapeuta".</p>
+        <button type="button" class="export-btn export-btn-secondary" id="code-make-btn" style="width:100%;justify-content:center;min-height:44px">Gerar e copiar código</button>
+        <textarea id="cfg-code-out" class="text-area" readonly style="margin-top:8px;font-size:12px" placeholder="O código aparece aqui."></textarea>
+      </div>
+
+      <div class="dash-card">
+        <h2 class="dash-title" style="margin-bottom:6px">Relatórios</h2>
+        <p class="dash-sub" style="margin-bottom:12px">Abra o arquivo que o paciente enviou (.json ou .csv). O arquivo é só lido: nada é salvo neste celular.</p>
+        <div class="btn-col">
+          <label class="export-btn" style="width:100%;justify-content:center;min-height:44px">
+            Abrir arquivo de paciente
+            <input type="file" id="pro-input" accept=".json,.csv,application/json,text/csv" class="sr-only">
+          </label>
+          <button type="button" class="export-btn" id="own-report-btn">Relatório dos dados deste celular</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RELATÓRIO (profissional) ===================== -->
+  <section id="tab-pro" class="tab-pane">
+    <div class="dash-card">
+      <div class="dash-header-row">
+        <div>
+          <h2 class="dash-title" id="pro-title">Relatório</h2>
+          <p class="dash-sub" id="pro-sub"></p>
+        </div>
+        <button type="button" class="export-btn" onclick="switchTab('fisio')">Voltar</button>
+      </div>
+      <div class="pro-head">
+        <div class="field"><label for="pro-ini">De</label><input type="date" id="pro-ini" class="text-input"></div>
+        <div class="field"><label for="pro-fim">Até</label><input type="date" id="pro-fim" class="text-input"></div>
+      </div>
+      <button type="button" class="export-btn export-btn-secondary" id="pro-pdf-btn" style="width:100%;justify-content:center;min-height:44px">Baixar este relatório em PDF</button>
+    </div>
+    <div class="dash-card report" id="pro-report"></div>
+  </section>
+
+  <footer class="app-footer">
+    <p class="footer-creator">Criado por Tiago Batschauer, MSc — Fisioterapeuta, Biólogo e Neurocientista</p>
+    <p class="footer-crefito">CREFITO 395.368-F</p>
+    <a href="https://instagram.com/combatedor" target="_blank" rel="noopener noreferrer" class="footer-instagram" title="Acessar Instagram @combatedor">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+      <span>@combatedor</span>
+    </a>
+    <div class="footer-notice-divider" aria-hidden="true"></div>
+    <p class="footer-disclaimer">
+      Ferramenta complementar de acompanhamento e educação em dor. Não substitui avaliação, diagnóstico ou tratamento profissional. Uso pessoal, sob orientação do seu fisioterapeuta.
+      Seus registros ficam apenas neste aparelho e só saem dele quando você envia um arquivo. Para exibir as fontes, o app acessa o Google Fonts, que recebe dados técnicos de acesso, nunca os seus registros.
+    </p>
+    <p style="font-size: 0.8125rem; color: #64748b; margin: 10px auto 0; text-align: center; line-height: 1.4; max-width: 520px;">
+      © 2026 Tiago Batschauer, MSc. Uso pessoal e intransferível. Vedada a cópia, reprodução e redistribuição. · v2.4.1
+    </p>
+  </footer>
+</main>
+
+<nav class="bottom-nav">
+  <button type="button" id="nav-reg" class="nav-btn active" onclick="switchTab('registrar')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    <span>Registrar</span>
+  </button>
+  <button type="button" id="nav-painel" class="nav-btn" onclick="switchTab('painel')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <span>Painel</span>
+  </button>
+  <button type="button" id="nav-hist" class="nav-btn" onclick="switchTab('historico')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <span>Histórico</span>
+  </button>
+  <button type="button" id="nav-aj" class="nav-btn" onclick="switchTab('ajustes')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <span>Ajustes</span>
+  </button>
+</nav>
+
+<div id="toast-el" class="toast" role="status" aria-live="polite"><span id="toast-msg"></span></div>
+
+<!-- Primeira abertura -->
+<div id="onboarding-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
+  <div class="onboarding-box">
+    <div class="onboarding-icon-wrap" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+    </div>
+    <h2 id="onboarding-title" class="onboarding-title">Antes de começar</h2>
+    <p class="onboarding-desc" style="margin-bottom: 12px;">
+      O MonitoraDOR apoia o seu tratamento, sem substituir a avaliação e as orientações do seu fisioterapeuta. Ele não faz diagnóstico nem previsões: registra a sua percepção sobre o dia para, junto com o fisioterapeuta, entendermos o que costuma acompanhar os dias melhores e os piores.
+      Seus registros ficam só neste aparelho. Eles saem dele apenas quando você envia um arquivo.
+    </p>
+    <div id="onb-install" class="notice notice-warn" style="text-align:left;display:none"></div>
+    <div style="text-align:left">
+      <div class="field"><label for="onb-nome">Seu nome ou iniciais</label><input id="onb-nome" class="text-input" maxlength="40" autocomplete="off"></div>
+      <div class="field"><label for="onb-hora">Que horas você vai registrar?</label><input id="onb-hora" type="time" class="text-input" value="21:00"></div>
+      <div class="field"><label for="onb-ancora">Logo depois de…</label><input id="onb-ancora" class="text-input" maxlength="60" placeholder="Ex.: escovar os dentes à noite"></div>
+    </div>
+    <div style="border-top: 1px solid #f1f5f9; padding-top: 11px; margin-bottom: 16px; font-size: 0.8125rem; line-height: 1.45; color: #64748b; text-align: left;">
+      © 2026 Tiago Batschauer, MSc. Aplicativo e conteúdo protegidos por direitos autorais. Uso pessoal e intransferível; vedada a cópia, reprodução, engenharia reversa e redistribuição, total ou parcial.
+    </div>
+    <div class="onboarding-actions">
+      <button type="button" class="export-btn export-btn-secondary" id="onb-ics" style="width:100%;justify-content:center;min-height:46px">Adicionar lembrete ao calendário</button>
+      <button type="button" id="onboarding-ack-btn" class="onboarding-btn-ack" onclick="acceptOnboarding()">Começar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Apagar -->
+<div id="app-modal" class="modal-overlay">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <div class="modal-icon-wrap" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </div>
+    <h3 id="modal-title" class="modal-title">Apagar todos os registros?</h3>
+    <p class="modal-desc" id="modal-desc"></p>
+    <label class="check-row"><input type="checkbox" id="del-check"> <span>Entendo que não dá para desfazer depois de 10 segundos.</span></label>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn-keep" id="del-backup-btn">Salvar cópia antes</button>
+      <button type="button" class="modal-btn-delete" id="del-confirm-btn" disabled>Apagar tudo</button>
+      <button type="button" class="link-btn" id="del-cancel-btn">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div id="undo-bar" class="undo-bar" role="status" aria-live="polite" hidden>
+  <span id="undo-msg">Registros apagados.</span>
+  <button type="button" id="undo-btn" class="undo-btn">Desfazer (<span id="undo-count">10</span>)</button>
+</div>
+
+<script>
+/* =====================================================================
+   MonitoraDOR v2 — Lógica da aplicação
+   Modelo biopsicossocial · sinais de segurança (DIMs/SIMs)
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   Configuração de itens
+   tipo 'estado'  → Muito bem / Bem / Mal / Muito mal
+   tipo 'acao'    → Bastante / Um pouco / Quase nada / Não
+   modo padrão: 'diario' | 'semanal' | 'off' (ajustável na consulta)
+   --------------------------------------------------------------------- */
+const DOMAINS = {
+  bio:    { name: 'Físico / Biológico', short: 'Físico', color: '#218996' },
+  psico:  { name: 'Psicológico',        short: 'Psico',  color: '#4459A0' },
+  social: { name: 'Social / Contextual', short: 'Social', color: '#D96F2B' }
+};
+
+const ITEMS = [
+  { id: 'sono',            dom: 'bio',    tipo: 'estado', modo: 'diario',  d: 'Meu sono foi reparador',                              w: 'Meu sono foi reparador nesta semana',                       s: 'Sono' },
+  { id: 'exercicio',       dom: 'bio',    tipo: 'exercicio', modo: 'diario', d: 'Exercício de hoje, comparado ao combinado',         w: 'Exercício de hoje, comparado ao combinado',                 s: 'Exercício' },
+  { id: 'movimento',       dom: 'bio',    tipo: 'acao',   modo: 'diario',  d: 'Variei movimentos e posturas ao longo do dia',        w: 'Variei movimentos e posturas nesta semana',                 s: 'Movimento' },
+  { id: 'relaxamento',     dom: 'bio',    tipo: 'acao',   modo: 'semanal', d: 'Reservei um momento para relaxar',                    w: 'Reservei momentos para relaxar nesta semana',               s: 'Relaxar' },
+  { id: 'alimentacao',     dom: 'bio',    tipo: 'acao',   modo: 'semanal', d: 'Comi comida natural, pouco processada',               w: 'Comi comida natural, pouco processada, nesta semana',       s: 'Alimentação' },
+  { id: 'tranquilidade',   dom: 'psico',  tipo: 'estado', modo: 'diario',  d: 'Me senti tranquilo(a), com pouco estresse',           w: 'Me senti tranquilo(a), com pouco estresse, nesta semana',   s: 'Tranquilidade' },
+  { id: 'humor',           dom: 'psico',  tipo: 'estado', modo: 'diario',  d: 'Meu humor esteve bom',                                w: 'Meu humor esteve bom nesta semana',                         s: 'Humor' },
+  { id: 'confianca_corpo', dom: 'psico',  tipo: 'estado', modo: 'diario',  d: 'Confiei no meu corpo para me movimentar',             w: 'Confiei no meu corpo para me movimentar nesta semana',      s: 'Confiança no corpo' },
+  { id: 'pensamentos',     dom: 'psico',  tipo: 'estado', modo: 'diario',  d: 'Pensei na dor de forma equilibrada, sem imaginar o pior', w: 'Pensei na dor de forma equilibrada nesta semana',     s: 'Pensamentos' },
+  { id: 'autoeficacia',    dom: 'psico',  tipo: 'estado', modo: 'semanal', d: 'Me senti capaz de lidar com a minha dor',             w: 'Me senti capaz de lidar com a minha dor nesta semana',      s: 'Autoeficácia' },
+  { id: 'conexoes',        dom: 'social', tipo: 'estado', modo: 'diario',  d: 'Me senti bem com as pessoas próximas',                w: 'Me senti bem com as pessoas próximas nesta semana',         s: 'Pessoas próximas' },
+  { id: 'lazer',           dom: 'social', tipo: 'acao',   modo: 'semanal', d: 'Tive um momento de lazer ou de algo que gosto',       w: 'Tive momentos de lazer ou de coisas que gosto nesta semana', s: 'Lazer' },
+  { id: 'trabalho',        dom: 'social', tipo: 'estado', modo: 'semanal', d: 'Me senti bem com meu trabalho ou ocupação',           w: 'Me senti bem com meu trabalho ou ocupação nesta semana',    s: 'Trabalho' },
+  { id: 'financeiro',      dom: 'social', tipo: 'estado', modo: 'semanal', d: 'Minha situação financeira me deixou tranquilo(a)',    w: 'Minha situação financeira me deixou tranquilo(a) nesta semana', s: 'Finanças' }
+];
+const ITEM = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+
+const SCALES = {
+  estado:       [[3, 'Muito bem', '👍👍'], [2, 'Bem', '👍'], [1, 'Mal', '👎'], [0, 'Muito mal', '👎👎']],
+  acao:         [[3, 'Bastante', ''], [2, 'Um pouco', ''], [1, 'Quase nada', ''], [0, 'Não', '']],
+  acao_semanal: [[3, 'Quase todo dia', ''], [2, 'Alguns dias', ''], [1, 'Um dia', ''], [0, 'Nenhum dia', '']]
+};
+/* Exercício: resposta categórica (relação dose–dor não é linear). Só "dentro do combinado" conta como segurança.
+   cor = valor usado apenas para a cor do botão. */
+const EX_OPTS = [['dentro', 'Dentro do combinado', 3], ['menos', 'Menos que o combinado', 1], ['limite', 'Passei do meu limite', 0], ['nao', 'Não fiz', 1]];
+const EX_LABEL = Object.fromEntries(EX_OPTS.map(o => [o[0], o[1]]));
+const isEx = v => typeof v === 'string' && EX_LABEL[v] !== undefined;
+const PIN = '2468';   // código da Área do fisioterapeuta (evita mudanças por engano; não é segurança forte)
+
+const TAGS = [
+  { id: 'crise',      label: 'Crise de dor' },
+  { id: 'medicacao',  label: 'Mudança de remédio' },
+  { id: 'tratamento', label: 'Comecei algo novo no tratamento' },
+  { id: 'atipico',    label: 'Dia fora da rotina' }
+];
+const TAG = Object.fromEntries(TAGS.map(t => [t.id, t.label]));
+
+const KEY = 'monitorador_v2';
+const ONB_KEY = 'monitorador_v2_onboarding';
+const MIN_ASSOC = 14;   // registros com dor necessários para análises de associação
+
+/* ---------------------------------------------------------------------
+   Utilitários
+   --------------------------------------------------------------------- */
+const $ = id => document.getElementById(id);
+const isNum = v => typeof v === 'number' && !isNaN(v);
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function isoOf(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function dateOf(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); }
+function todayISO() { return isoOf(new Date()); }
+function addDays(iso, n) { const d = dateOf(iso); d.setDate(d.getDate() + n); return isoOf(d); }
+function diffDays(a, b) { return Math.round((dateOf(b) - dateOf(a)) / 86400000); }
+function br(iso) { if (!iso) return ''; const p = iso.split('-'); return `${p[2]}/${p[1]}/${p[0]}`; }
+function brShort(iso) { const p = iso.split('-'); return `${p[2]}/${p[1]}`; }
+const WEEKDAYS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+function mean(a) { return a.length ? a.reduce((s, v) => s + v, 0) / a.length : null; }
+function sd(a) { if (a.length < 2) return null; const m = mean(a); return Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / (a.length - 1)); }
+function median(a) { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); const h = Math.floor(s.length / 2); return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; }
+function fmt(v, d = 1) { return isNum(v) ? v.toFixed(d).replace('.', ',') : '–'; }
+function ranks(a) {
+  const idx = a.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]);
+  const r = new Array(a.length);
+  for (let i = 0; i < idx.length;) {
+    let j = i; while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++;
+    const avg = (i + j) / 2 + 1; for (let k = i; k <= j; k++) r[idx[k][1]] = avg; i = j + 1;
+  }
+  return r;
+}
+function pearson(x, y) {
+  const mx = mean(x), my = mean(y); let n = 0, dx = 0, dy = 0;
+  for (let i = 0; i < x.length; i++) { n += (x[i] - mx) * (y[i] - my); dx += (x[i] - mx) ** 2; dy += (y[i] - my) ** 2; }
+  return dx && dy ? n / Math.sqrt(dx * dy) : null;
+}
+function spearman(x, y) { return x.length < 3 ? null : pearson(ranks(x), ranks(y)); }
+function getPainColor(v) { v = Number(v); if (v <= 2) return '#10B981'; if (v <= 4) return '#84cc16'; if (v <= 6) return '#f59e0b'; if (v <= 8) return '#ea580c'; return '#dc2626'; }
+
+let toastTimer = null;
+function showToast(msg) {
+  $('toast-msg').textContent = msg; const t = $('toast-el'); t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3400);
+}
+
+/* ---------------------------------------------------------------------
+   Ambiente: iOS, modo instalado, navegador embutido
+   --------------------------------------------------------------------- */
+const UA = navigator.userAgent || '';
+const ENV = {
+  ios: /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1),
+  android: /Android/.test(UA),
+  standalone: !!(window.navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)),
+  inApp: /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|MicroMessenger|; wv\)/i.test(UA)
+};
+
+/* ---------------------------------------------------------------------
+   Dados: carregamento, migração da v1, gravação
+   --------------------------------------------------------------------- */
+function blankDB() {
+  return {
+    versao: 2,
+    perfil: { nome: '', ultimaConsulta: '', focos: [], lembrete: { hora: '21:00', ancora: '' }, combinado: { dose: '', corte: 4, ajuste: '' }, modos: {} },
+    registros: [], semanais: [],
+    meta: { criadoEm: new Date().toISOString(), ultimoBackup: null, persistPedido: false }
+  };
+}
+/* Validação de esquema: tudo que vem do armazenamento ou de um arquivo passa por aqui.
+   Valores fora do formato são descartados campo a campo, sem derrubar o registro inteiro. */
+const validISO = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && isoOf(dateOf(v)) === v;
+const str = (v, max) => typeof v === 'string' ? v.slice(0, max) : '';
+function cleanItens(it) {
+  const out = {};
+  if (!it || typeof it !== 'object') return out;
+  Object.entries(it).forEach(([id, v]) => {
+    if (!ITEM[id]) return;
+    if (ITEM[id].tipo === 'exercicio' && isEx(v)) out[id] = v;
+    else if (isNum(v) && Number.isInteger(v) && v >= 0 && v <= 3) out[id] = v;
+  });
+  return out;
+}
+function normalizeDB(d) {
+  const b = blankDB();
+  if (!d || typeof d !== 'object' || Array.isArray(d)) return b;
+  const p = d.perfil && typeof d.perfil === 'object' ? d.perfil : {};
+  const out = { versao: 2, perfil: { ...b.perfil }, registros: [], semanais: [], meta: { ...b.meta } };
+  out.perfil.nome = str(p.nome, 40);
+  out.perfil.ultimaConsulta = validISO(p.ultimaConsulta) ? p.ultimaConsulta : '';
+  out.perfil.focos = Array.isArray(p.focos) ? p.focos.filter(id => ITEM[id]).slice(0, 2) : [];
+  const lb = p.lembrete && typeof p.lembrete === 'object' ? p.lembrete : {};
+  out.perfil.lembrete = { hora: /^\d{2}:\d{2}$/.test(lb.hora) ? lb.hora : '21:00', ancora: str(lb.ancora, 60) };
+  const cb = p.combinado && typeof p.combinado === 'object' ? p.combinado : {};
+  const ct = Math.round(Number(cb.corte));
+  out.perfil.combinado = { dose: str(cb.dose, 120), corte: ct >= 1 && ct <= 9 ? ct : 4, ajuste: str(cb.ajuste, 120) };
+  out.perfil.modos = {};
+  if (p.modos && typeof p.modos === 'object') Object.entries(p.modos).forEach(([id, v]) => { if (ITEM[id] && ['diario', 'semanal', 'off'].includes(v)) out.perfil.modos[id] = v; });
+  const m = d.meta && typeof d.meta === 'object' ? d.meta : {};
+  out.meta = { ...b.meta, criadoEm: str(m.criadoEm, 40) || b.meta.criadoEm, ultimoBackup: typeof m.ultimoBackup === 'string' && !isNaN(Date.parse(m.ultimoBackup)) ? m.ultimoBackup : null, persistPedido: !!m.persistPedido };
+  const regs = {};
+  (Array.isArray(d.registros) ? d.registros : []).forEach(r => {
+    if (!r || typeof r !== 'object' || !validISO(r.data)) return;
+    const dor = Number.isInteger(r.dor) && r.dor >= 0 && r.dor <= 10 ? r.dor : null;
+    const rec = { data: r.data, itens: cleanItens(r.itens), dor, tags: Array.isArray(r.tags) ? r.tags.filter(t => TAG[t]) : [], nota: str(r.nota, 160), retro: !!r.retro, salvoEm: str(r.salvoEm, 40),
+      exAcima: typeof r.exAcima === 'boolean' ? r.exAcima : null };
+    const prev = regs[r.data]; if (!prev || (rec.salvoEm || '') >= (prev.salvoEm || '')) regs[r.data] = rec;   // um registro por dia: fica o mais recente
+  });
+  out.registros = Object.values(regs).sort((x, y) => x.data.localeCompare(y.data));
+  const sem = {};
+  (Array.isArray(d.semanais) ? d.semanais : []).forEach(s2 => { if (s2 && validISO(s2.data)) sem[s2.data] = { data: s2.data, itens: cleanItens(s2.itens), salvoEm: str(s2.salvoEm, 40) }; });
+  out.semanais = Object.values(sem).filter(x => Object.keys(x.itens).length).sort((x, y) => x.data.localeCompare(y.data));
+  return out;
+}
+let STORAGE_BLOCKED = false;
+function loadDB() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      try { return normalizeDB(JSON.parse(raw)); }
+      catch (e) {   // dado corrompido: guarda uma cópia bruta antes de qualquer nova gravação
+        console.error(e);
+        try { localStorage.setItem(KEY + '_corrompido_' + Date.now(), raw); } catch (e2) { }
+      }
+    }
+  } catch (e) { console.error(e); STORAGE_BLOCKED = true; }
+  return blankDB();
+}
+let DB = loadDB();
+function saveDB() {
+  try { localStorage.setItem(KEY, JSON.stringify(DB)); return true; }
+  catch (e) { showToast('Não foi possível salvar neste aparelho (memória cheia ou bloqueada).'); return false; }
+}
+function modoOf(id) { return DB.perfil.modos[id] || ITEM[id].modo; }
+function dailyItems() { return ITEMS.filter(i => modoOf(i.id) === 'diario'); }
+function weeklyItems() { return ITEMS.filter(i => modoOf(i.id) === 'semanal'); }
+function corte() { return Number(DB.perfil.combinado.corte) || 4; }
+function recordOn(iso) { return DB.registros.find(r => r.data === iso); }
+
+async function askPersist() {
+  try {
+    if (navigator.storage && navigator.storage.persist && !DB.meta.persistPedido) {
+      DB.meta.persistPedido = true; saveDB();
+      await navigator.storage.persist();
+    }
+  } catch (e) { /* sem suporte */ }
+}
+
+/* ---------------------------------------------------------------------
+   Registro diário e checagem semanal: uma pergunta por tela (Etapa 2, B1)
+   --------------------------------------------------------------------- */
+let form = { date: null, ans: {}, pain: null, tags: new Set(), nota: '', exAcima: null };
+let wForm = { itens: {} };
+const answered = v => isNum(v) || isEx(v);
+const ADVANCE_MS = 600, DEBOUNCE_MS = 300;
+const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// screen: 'q' (pergunta) | 'review' | 'done' | 'saved' ; mode: 'daily' | 'weekly'
+let FLOW = { mode: 'daily', steps: [], i: 0, screen: 'q', back: false, lastTap: 0, timer: null };
+
+function defaultFormDate() { return new Date().getHours() < 4 ? addDays(todayISO(), -1) : todayISO(); }
+const needsFollow = v => ['dentro', 'menos', 'limite'].includes(v);
+
+function dailySteps() {
+  const its = dailyItems();
+  const acts = its.filter(i => i.tipo !== 'estado'), states = its.filter(i => i.tipo === 'estado');
+  return [...acts, ...states].map(it => ({ kind: 'item', it })).concat([{ kind: 'pain' }, { kind: 'extra' }]);
+}
+function weeklySteps() { return weeklyItems().map(it => ({ kind: 'item', it })); }
+
+function dayLabel(iso) { const t = todayISO(); return iso === t ? `hoje, ${brShort(iso)}` : iso === addDays(t, -1) ? `ontem, ${brShort(iso)}` : br(iso); }
+
+/* Abre o formulário de um dia. Se o dia já tem registro, mostra o estado "salvo". */
+function loadFormFor(iso) {
+  const ex = recordOn(iso);
+  form = { date: iso, ans: ex ? { ...ex.itens } : {}, pain: ex && isNum(ex.dor) ? ex.dor : null, tags: new Set(ex ? ex.tags : []), nota: ex ? ex.nota : '', exAcima: ex ? ex.exAcima : null };
+  FLOW = { mode: 'daily', steps: dailySteps(), i: 0, screen: ex ? 'saved' : 'q', back: false, lastTap: 0, timer: null };
+  renderFlow();
+}
+function setFormDate(iso) { loadFormFor(iso); }
+function toggleFlowDate() { const t = todayISO(); setFormDate(form.date === t ? addDays(t, -1) : t); focusFlow(); }
+
+function startWeekly() {
+  wForm = { itens: {} };
+  FLOW = { mode: 'weekly', steps: weeklySteps(), i: 0, screen: 'q', back: false, lastTap: 0, timer: null };
+  if (!FLOW.steps.length) { loadFormFor(form.date || defaultFormDate()); return; }
+  renderFlow(); focusFlow();
+}
+function cancelWeekly() { loadFormFor(form.date || defaultFormDate()); focusFlow(); }
+
+function curAnswer(step) {
+  if (step.kind === 'pain') return form.pain;
+  if (step.kind !== 'item') return null;
+  return FLOW.mode === 'weekly' ? wForm.itens[step.it.id] : form.ans[step.it.id];
+}
+function optionsFor(it, weekly) {
+  if (it.tipo === 'exercicio') return EX_OPTS.map(([v, lbl]) => [v, lbl, '']);
+  return it.tipo === 'acao' ? (weekly ? SCALES.acao_semanal : SCALES.acao) : SCALES.estado;
+}
+function answerLabel(it, v, weekly) {
+  if (!answered(v)) return null;
+  const o = optionsFor(it, weekly).find(x => x[0] === v); return o ? o[1] : String(v);
+}
+function questionText(step) {
+  if (step.kind === 'pain') return form.date === todayISO() ? 'Na média, como esteve a sua dor hoje?' : `Na média, como esteve a sua dor em ${brShort(form.date)}?`;
+  if (step.kind === 'extra') return 'Algo marcou o dia?';
+  if (FLOW.mode === 'weekly') return step.it.w;
+  if (step.it.tipo === 'exercicio') return 'Como foi o exercício hoje, perto do que você combinou?';
+  if (step.it.id === 'pensamentos') return 'Consegui pensar na dor sem imaginar o pior';
+  return step.it.d;
+}
+
+function renderFlow() {
+  const el = $('flow'); if (!el) return;
+  clearTimeout(FLOW.timer);
+  if (FLOW.screen === 'review') { el.innerHTML = reviewHTML(); return; }
+  if (FLOW.screen === 'done' || FLOW.screen === 'saved') { el.innerHTML = doneHTML(); return; }
+  const n = FLOW.steps.length, st = FLOW.steps[FLOW.i]; if (!st) { FLOW.screen = 'review'; renderFlow(); return; }
+  const weekly = FLOW.mode === 'weekly';
+  const pct = Math.round((FLOW.i / n) * 100);
+  const head = weekly
+    ? `<div class="flow-date"><b>Checagem da semana</b> · pense nos últimos 7 dias <button type="button" class="link-btn" onclick="cancelWeekly()">Deixar para depois</button></div>`
+    : `<div class="flow-date">Registrando <b>${dayLabel(form.date)}</b>${recordOn(form.date) ? ' (já salvo)' : ''} <button type="button" class="link-btn" onclick="toggleFlowDate()">${form.date === todayISO() ? 'Mudar para ontem' : 'Mudar para hoje'}</button></div>`;
+  const intro = !weekly && FLOW.i === 0 ? `<p class="flow-intro"><b>Como foi o seu dia?</b> Leva menos de 1 minuto.</p>` : '';
+  let body = '';
+  if (st.kind === 'item') {
+    const v = curAnswer(st);
+    body = `<div class="opt-list" role="radiogroup" aria-labelledby="flow-q">${optionsFor(st.it, weekly).map(([val, lbl, emo]) => {
+      const on = v === val;
+      return `<button type="button" class="opt ${on ? 'selected' : ''}" role="radio" aria-checked="${on}" onclick='pickOption(${JSON.stringify(val)})'>
+        ${emo ? `<span class="opt-emo" aria-hidden="true">${emo}</span>` : ''}<span class="opt-lbl">${lbl}</span><span class="opt-check" aria-hidden="true"></span></button>`;
+    }).join('')}</div>${st.it.tipo === 'exercicio' && !weekly ? exFollowHTML() : ''}`;
+  } else if (st.kind === 'pain') {
+    const p = form.pain;
+    body = `<div class="pain-pick">
+      <div class="pain-big ${isNum(p) ? 'has' : ''}" ${isNum(p) ? `style="background:${getPainColor(p)};color:${painTextColor(p)}"` : ''} aria-hidden="true">${isNum(p) ? p : '–'}<span>/10</span></div>
+      <div class="pain-grid" role="radiogroup" aria-labelledby="flow-q">${Array.from({ length: 11 }, (_, k) => {
+        const on = p === k; const extra = k === 0 ? ', sem dor' : k === 10 ? ', pior dor que você imagina' : '';
+        return `<button type="button" class="pain-btn ${on ? 'selected' : ''}" role="radio" aria-checked="${on}" aria-label="${k}${extra}" ${on ? `style="background:${getPainColor(k)};color:${painTextColor(k)}"` : ''} onclick="pickPain(${k})">${k}</button>`;
+      }).join('')}</div>
+      <div class="pain-strip" aria-hidden="true"></div>
+      <div class="pain-anchors"><span>0 = sem dor</span><span>10 = pior dor que você imagina</span></div></div>`;
+  } else {
+    body = `<p class="flow-help">Opcional.</p>
+      <div class="chip-row" style="margin-bottom:12px">${TAGS.map(t => `<button type="button" class="chip ${form.tags.has(t.id) ? 'selected' : ''}" aria-pressed="${form.tags.has(t.id)}" onclick="toggleTag('${t.id}')">${t.label}</button>`).join('')}</div>
+      <label for="day-note" class="sr-only">Nota do dia</label>
+      <textarea id="day-note" class="text-area" maxlength="160" placeholder="Uma frase, se quiser. Ex.: viagem longa de carro, discussão no trabalho." oninput="setNota(this.value)">${esc(form.nota || '')}</textarea>`;
+  }
+  const isAns = st.kind === 'extra' || answered(curAnswer(st));
+  const last = FLOW.i === n - 1;
+  const nextLbl = FLOW.back ? 'Voltar à revisão' : last ? 'Revisar' : 'Próxima';
+  el.innerHTML = `<div class="flow-top">${head}
+      <div class="flow-progress" aria-hidden="true"><div style="width:${pct}%"></div></div>
+      <p class="flow-count">Pergunta ${FLOW.i + 1} de ${n}</p></div>
+    ${intro}
+    <div class="flow-card">
+      <h2 class="flow-q" id="flow-q" tabindex="-1">${esc(questionText(st))}</h2>
+      ${body}
+    </div>
+    <div class="flow-nav">
+      ${FLOW.i > 0 ? `<button type="button" class="nav-link" onclick="flowPrev()">Voltar</button>` : '<span></span>'}
+      ${isAns ? `<button type="button" class="nav-next" onclick="flowNext()">${nextLbl}</button>` : `<button type="button" class="nav-link" onclick="flowNext()">${st.kind === 'pain' ? 'Pular por agora' : 'Pular esta'}</button>`}
+    </div>`;
+}
+function painTextColor(v) { return v >= 9 ? '#ffffff' : '#0f172a'; }
+function exFollowHTML() {
+  if (!needsFollow(form.ans.exercicio)) return '';
+  return `<div class="ex-follow" id="ex-follow"><span id="ex-follow-q">Durante o exercício, a dor passou de ${corte()}?</span>
+    <div class="opt-row" role="radiogroup" aria-labelledby="ex-follow-q">${[[true, 'Sim'], [false, 'Não']].map(([v, l]) => `<button type="button" class="opt opt-sm ${form.exAcima === v ? 'selected' : ''}" role="radio" aria-checked="${form.exAcima === v}" onclick="setExAcima(${v})"><span class="opt-lbl">${l}</span><span class="opt-check" aria-hidden="true"></span></button>`).join('')}</div></div>`;
+}
+function tapOK() { const now = Date.now(); if (now - FLOW.lastTap < DEBOUNCE_MS) return false; FLOW.lastTap = now; return true; }
+function scheduleAdvance() {
+  clearTimeout(FLOW.timer);
+  document.querySelectorAll('#flow .opt, #flow .pain-btn').forEach(b => b.classList.add('locked'));
+  FLOW.timer = setTimeout(() => flowNext(), ADVANCE_MS);
+}
+function pickOption(v) {
+  if (!tapOK()) return;
+  const st = FLOW.steps[FLOW.i]; if (!st || st.kind !== 'item') return;
+  // tocar de novo na mesma opção não desmarca (evita desmarcar por toque duplo)
+  if (FLOW.mode === 'weekly') wForm.itens[st.it.id] = v;
+  else {
+    form.ans[st.it.id] = v;
+    if (st.it.tipo === 'exercicio') { if (!needsFollow(v)) form.exAcima = null; renderFlow(); if (needsFollow(v)) { const f = $('ex-follow'); if (f) f.querySelector('button').focus(); return; } }
+  }
+  if (st.it.tipo !== 'exercicio' || FLOW.mode === 'weekly') renderFlow();
+  scheduleAdvance();
+}
+function setExAcima(v) { if (!tapOK()) return; form.exAcima = v; renderFlow(); scheduleAdvance(); }
+function pickPain(v) { if (!tapOK()) return; form.pain = v; renderFlow(); scheduleAdvance(); }
+function setNota(v) { form.nota = String(v || "").slice(0, 160); }
+function toggleTag(id) { form.tags.has(id) ? form.tags.delete(id) : form.tags.add(id); const ta = $('day-note'); if (ta) form.nota = ta.value; renderFlow(); }
+function focusFlow() { setTimeout(() => { const h = $('flow-q') || document.querySelector('#flow h2'); if (h) h.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' }); }, 30); }
+function flowNext() {
+  clearTimeout(FLOW.timer);
+  const ta = $('day-note'); if (ta) form.nota = ta.value;
+  if (FLOW.back || FLOW.i >= FLOW.steps.length - 1) { FLOW.back = false; FLOW.screen = 'review'; }
+  else FLOW.i++;
+  renderFlow(); focusFlow();
+}
+function flowPrev() { clearTimeout(FLOW.timer); const ta = $('day-note'); if (ta) form.nota = ta.value; if (FLOW.i > 0) FLOW.i--; FLOW.back = false; renderFlow(); focusFlow(); }
+function goToStep(i) { FLOW.i = i; FLOW.back = true; FLOW.screen = 'q'; renderFlow(); focusFlow(); }
+
+function reviewHTML() {
+  const weekly = FLOW.mode === 'weekly';
+  const rows = FLOW.steps.map((st, i) => {
+    let lbl, val;
+    if (st.kind === 'item') {
+      lbl = st.it.s; val = answerLabel(st.it, curAnswer(st), weekly);
+      if (!weekly && st.it.tipo === 'exercicio' && val && needsFollow(form.ans.exercicio) && typeof form.exAcima === 'boolean') val += form.exAcima ? ` · dor passou de ${corte()}` : ` · dor não passou de ${corte()}`;
+    } else if (st.kind === 'pain') { lbl = 'Dor'; val = isNum(form.pain) ? `${form.pain} de 10` : null; }
+    else { lbl = 'Marcadores e nota'; const parts = [...form.tags].map(t => TAG[t]).concat(form.nota ? [`“${form.nota}”`] : []); val = parts.length ? parts.join(' · ') : 'nada marcado'; }
+    return `<button type="button" class="rev-row ${val ? '' : 'missing'}" onclick="goToStep(${i})"><span class="rev-lbl">${esc(lbl)}</span><span class="rev-val">${esc(val || 'não respondida')}</span></button>`;
+  }).join('');
+  const canSave = weekly ? Object.values(wForm.itens).some(answered) : isNum(form.pain);
+  const motive = weekly ? 'Responda ao menos uma pergunta para salvar.' : 'Falta só a dor de hoje.';
+  const saveLbl = weekly ? 'Salvar checagem semanal' : (recordOn(form.date) ? 'Atualizar registro' : 'Salvar registro');
+  return `<div class="flow-top"><div class="flow-date">${weekly ? '<b>Checagem da semana</b>' : `Registrando <b>${dayLabel(form.date)}</b>`}</div>
+      <div class="flow-progress" aria-hidden="true"><div style="width:100%"></div></div></div>
+    <div class="flow-card">
+      <h2 class="flow-q" id="flow-q" tabindex="-1">Confira antes de salvar.</h2>
+      <p class="flow-help">Toque numa resposta para mudar.</p>
+      <div class="rev-list">${rows}</div>
+    </div>
+    ${canSave ? '' : `<p class="save-motive" id="save-motive">${motive}</p>`}
+    <button type="button" class="submit-btn" id="save-btn" ${canSave ? '' : 'disabled aria-describedby="save-motive"'} onclick="${weekly ? 'saveWeekly()' : 'saveDaily()'}">${saveLbl}</button>
+    <div class="flow-nav"><button type="button" class="nav-link" onclick="FLOW.screen='q';FLOW.i=FLOW.steps.length-1;renderFlow();focusFlow()">Voltar</button>${weekly ? '<button type="button" class="nav-link" onclick="cancelWeekly()">Deixar para depois</button>' : '<span></span>'}</div>`;
+}
+
+function weeklyDue() {
+  if (!weeklyItems().length) return false;
+  const lw = DB.semanais.length ? DB.semanais[DB.semanais.length - 1] : null;
+  return !lw || diffDays(lw.data, todayISO()) >= 7;
+}
+function doneHTML() {
+  const weekly = FLOW.mode === 'weekly';
+  const nW = weeklyItems().length;
+  const offer = !weekly && weeklyDue() ? `<div class="notice notice-info" style="text-align:left"><p>Hoje também tem a checagem da semana (${nW} ${nW === 1 ? 'pergunta' : 'perguntas'}).</p>
+      <div class="btn-row"><button type="button" class="export-btn export-btn-secondary" onclick="startWeekly()">Fazer agora</button><button type="button" class="link-btn" onclick="this.closest('.notice').remove()">Deixar para depois</button></div></div>` : '';
+  const title = weekly ? 'Checagem semanal salva.' : FLOW.screen === 'done' ? 'Registro salvo.' : `O registro de ${form.date === todayISO() ? 'hoje' : form.date === addDays(todayISO(), -1) ? `ontem (${brShort(form.date)})` : br(form.date)} já está salvo.`;
+  const sub = weekly ? 'Obrigado. Ela aparece no Histórico e no relatório.' : FLOW.screen === 'done' ? 'Obrigado por registrar, seja qual for o dia.' : 'Você pode revisar e mudar as respostas, se quiser.';
+  const other = form.date === todayISO() ? addDays(todayISO(), -1) : todayISO();
+  return `<div class="flow-card done-card">
+      <div class="done-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <h2 class="flow-q" id="flow-q" tabindex="-1">${esc(title)}</h2>
+      <p class="flow-help">${sub}</p>
+    </div>
+    ${offer}
+    <div class="btn-col">
+      <button type="button" class="submit-btn" onclick="switchTab('painel')">Ver meu painel</button>
+      ${weekly ? '' : `<button type="button" class="export-btn" onclick="FLOW.screen='review';renderFlow();focusFlow()">Revisar este registro</button>`}
+      ${weekly ? '' : `<button type="button" class="link-btn" onclick="setFormDate('${other}');focusFlow()">${recordOn(other) ? 'Ver' : 'Registrar'} ${other === todayISO() ? 'hoje' : 'ontem'}, ${brShort(other)}</button>`}
+    </div>`;
+}
+
+function saveDaily() {
+  if (!isNum(form.pain)) { showToast('Falta só a dor de hoje.'); return; }
+  const now = new Date();
+  const retro = form.date !== todayISO() && now.getHours() >= 4;
+  const prev = recordOn(form.date);
+  const entry = {
+    data: form.date, itens: Object.fromEntries(Object.entries(form.ans).filter(([id, v]) => ITEM[id] && answered(v))),
+    dor: form.pain, tags: [...form.tags], nota: String(form.nota || '').trim().slice(0, 160), retro: prev ? (prev.retro && retro) : retro, salvoEm: now.toISOString(),
+    exAcima: needsFollow(form.ans.exercicio) && typeof form.exAcima === 'boolean' ? form.exAcima : null
+  };
+  const backup = DB.registros.slice();
+  const i = DB.registros.findIndex(r => r.data === form.date);
+  if (i >= 0) DB.registros[i] = entry; else DB.registros.push(entry);
+  DB.registros.sort((a, b) => a.data.localeCompare(b.data));
+  if (!saveDB()) { DB.registros = backup; return; }
+  askPersist();
+  FLOW.screen = 'done';
+  refreshAll(); renderFlow(); focusFlow();
+}
+function saveWeekly() {
+  const itens = Object.fromEntries(Object.entries(wForm.itens).filter(([id, v]) => ITEM[id] && answered(v)));
+  if (!Object.keys(itens).length) { showToast('Responda ao menos uma pergunta para salvar.'); return; }
+  const t = todayISO(); const backup = DB.semanais.slice();
+  DB.semanais = DB.semanais.filter(s => s.data !== t);
+  DB.semanais.push({ data: t, itens, salvoEm: new Date().toISOString() });
+  DB.semanais.sort((a, b) => a.data.localeCompare(b.data));
+  if (!saveDB()) { DB.semanais = backup; return; }
+  FLOW.screen = 'done'; refreshAll(); renderFlow(); focusFlow();
+}
+function renderWeekly() { /* a checagem semanal agora é oferecida na tela de conclusão */ }
+
+/* ---------------------------------------------------------------------
+   Avisos (instalação, navegador embutido, cópia de segurança, alertas)
+   --------------------------------------------------------------------- */
+function consistency(days = 14) {
+  const t = todayISO(); let n = 0;
+  for (let i = 0; i < days; i++) if (recordOn(addDays(t, -i))) n++;
+  return n;
+}
+function backupDue() {
+  if (DB.registros.length < 7) return false;
+  return !DB.meta.ultimoBackup || diffDays(DB.meta.ultimoBackup.slice(0, 10), todayISO()) >= 14;
+}
+function clinicalAlerts() {
+  const out = []; const t = todayISO();
+  // usa os 3 dias mais recentes consecutivos que tenham registro
+  const recent = DB.registros.slice(-3);
+  const consecutive = recent.length === 3 && diffDays(recent[0].data, recent[2].data) === 2 && diffDays(recent[2].data, t) <= 1;
+  if (consecutive && recent.every(r => isNum(r.dor) && r.dor >= 8)) {
+    out.push(`<div class="notice notice-alert"><p><b>Sua dor ficou forte nos últimos 3 dias registrados.</b> Avise o seu fisioterapeuta, sem esperar a próxima consulta.</p>
+      <p><button type="button" class="export-btn" onclick="sendToPhysio()">Avisar meu fisioterapeuta</button></p>
+      <p>Se surgirem sintomas novos ou muito diferentes do habitual (por exemplo perda de força, dormência que se espalha, febre, alteração para urinar ou evacuar), procure atendimento médico.</p></div>`);
+  }
+  if (consecutive && recent.every(r => r.itens && r.itens.humor === 0)) {
+    out.push(`<div class="notice notice-alert"><p><b>Seu humor esteve muito mal nos últimos 3 dias registrados.</b> Vale contar isso ao seu fisioterapeuta.</p>
+      <p>Se você estiver se sentindo muito para baixo, procure apoio. O CVV atende de graça, 24 horas, pelo telefone <a href="tel:188">188</a> ou em cvv.org.br.</p></div>`);
+  }
+  return out;
+}
+function installNotice() {
+  if (ENV.inApp) return `<div class="notice notice-warn"><p><b>Abra no ${ENV.ios ? 'Safari' : 'Chrome'} antes de começar.</b> Aqui dentro de outro aplicativo (WhatsApp, Instagram etc.), os registros podem sumir.</p><p><button type="button" class="export-btn" onclick="copyText(location.href).then(ok=>showToast(ok?'Link copiado. Cole no ${ENV.ios ? 'Safari' : 'Chrome'}.':'Copie o endereço pelo menu do aplicativo.'))">Copiar link</button></p></div>`;
+  if (ENV.ios && !ENV.standalone) return `<div class="notice notice-warn"><p><b>Registre sempre pelo ícone na Tela de Início.</b> No Safari, os dados ficam separados e podem ser apagados se ele ficar 7 dias sem uso.</p><p>Como adicionar: toque em Compartilhar e depois em "Adicionar à Tela de Início".</p></div>`;
+  return '';
+}
+function backupNotice() {
+  if (!backupDue()) return '';
+  return `<div class="notice notice-warn"><p><b>Faça uma cópia de segurança.</b> Seus registros só existem neste celular. Última cópia: ${DB.meta.ultimoBackup ? br(DB.meta.ultimoBackup.slice(0, 10)) : 'nunca'}.</p>
+    <button type="button" class="export-btn" onclick="doBackup()">Salvar cópia</button></div>`;
+}
+function renderNotices() {
+  // Registrar: um aviso por vez, na ordem de prioridade (alerta clínico > ambiente > cópia)
+  const al = clinicalAlerts();
+  const blocked = STORAGE_BLOCKED ? `<div class="notice notice-alert"><p><b>Este navegador não está deixando o app guardar dados.</b> Os registros não ficam salvos. Saia da navegação privada ou abra o link no ${ENV.ios ? 'Safari' : 'Chrome'}.</p></div>` : '';
+  $('notices-registrar').innerHTML = [...al, blocked, installNotice(), backupNotice()].filter(Boolean)[0] || '';
+  $('notices-painel').innerHTML = al.join('');
+}
+
+/* ---------------------------------------------------------------------
+   Painel do paciente
+   --------------------------------------------------------------------- */
+function windowRecords(endIso, days) { const start = addDays(endIso, -(days - 1)); return DB.registros.filter(r => r.data >= start && r.data <= endIso); }
+function levelWord(m) { return !isNum(m) ? 'sem dados' : m >= 2.5 ? 'muito a seu favor' : m >= 1.75 ? 'a seu favor' : m >= 1 ? 'mais difícil' : 'muito difícil'; }
+function itemMean(recs, id) { return mean(recs.map(r => r.itens && r.itens[id]).filter(isNum)); }
+
+function updateDashboard() {
+  const t = todayISO(); const c14 = consistency(14);
+  $('dash-consistency').textContent = `${c14} de 14`;
+  $('dash-total').textContent = DB.registros.length;
+
+  const week = windowRecords(t, 7), prev = windowRecords(addDays(t, -7), 7);
+
+  // Foco combinado na consulta (definido pelo fisioterapeuta)
+  const focos = DB.perfil.focos.filter(id => ITEM[id]);
+  const ends = '<div class="bar-ends" aria-hidden="true"><span>mais difícil</span><span>mais a seu favor</span></div>';
+  const barRow = (id, m, extra) => `<div class="bar-row" role="listitem" aria-label="${esc(ITEM[id].s)}: ${levelWord(m)}${extra ? ', ' + extra : ''}"><span class="bar-name">${esc(ITEM[id].s)}${extra ? ` <span class="bar-note">· ${extra}</span>` : ''}</span>
+        <div class="bar-track"><div class="bar-fill dom-${ITEM[id].dom}" style="width:${isNum(m) ? Math.max(4, (m / 3) * 100) : 0}%"></div></div></div>`;
+  $('dash-focus').innerHTML = focos.length ? `<div class="dash-card"><h2 class="dash-title">Seu foco combinado</h2><p class="dash-sub" style="margin-bottom:12px">Esta semana comparada com a semana anterior.</p>
+    ${ends}<div class="bar-list" role="list">${focos.map(id => {
+      const m = itemMean(week, id), p = itemMean(prev, id);
+      const delta = isNum(m) && isNum(p) ? m - p : null;
+      const msg = delta == null ? 'ainda sem comparação' : (delta > 0.25 ? 'melhorou' : delta < -0.25 ? 'ficou mais difícil' : 'parecido');
+      return barRow(id, m, msg);
+    }).join('')}</div></div>` : '';
+
+  // Semana: o que esteve a favor e o que levar à consulta
+  if (week.length < 3) {
+    $('dash-week').innerHTML = `<div class="empty-state"><div class="empty-icon" aria-hidden="true">🌱</div><h3 class="empty-title">Seu painel aparece aqui.</h3>
+      <p class="empty-desc">Depois de 3 dias registrados na semana, você começa a ver o seu padrão. Nos últimos 7 dias: <strong>${week.length}</strong>.</p>
+      <button class="export-btn export-btn-secondary" onclick="switchTab('registrar')">Fazer o registro de hoje</button></div>`;
+  } else {
+    const means = dailyItems().map(it => ({ it, m: itemMean(week, it.id) })).filter(x => isNum(x.m)).sort((a, b) => b.m - a.m);
+    const good = means.filter(x => x.m >= 2).slice(0, 3);
+    const low = means.length ? means[means.length - 1] : null;
+    $('dash-week').innerHTML = `
+      ${good.length ? `<div class="notice notice-safe role-card"><span class="role-ico" aria-hidden="true">✓</span><p><b>O que esteve a seu favor nesta semana:</b> ${good.map(x => esc(x.it.s)).join(', ')}.</p></div>` : ''}
+      ${low && low.m < 1.5 ? `<div class="notice notice-info role-card"><span class="role-ico" aria-hidden="true">💬</span><p><b>Para levar à consulta:</b> ${esc(low.it.s).toLowerCase()} esteve mais difícil nesta semana.</p></div>` : ''}
+      ${exWeekHTML(week)}
+      <div class="dash-card"><h2 class="dash-title">Sua semana</h2><p class="dash-sub" style="margin-bottom:14px">${week.length} registros entre ${brShort(addDays(t, -6))} e ${brShort(t)}.</p>
+      ${ends}<div class="bar-list" role="list">${means.map(x => barRow(x.it.id, x.m)).join('')}</div></div>`;
+  }
+
+  renderPainTrend();
+
+}
+
+function exWeekHTML(week) {
+  if (modoOf('exercicio') !== 'diario') return '';
+  const c = { dentro: 0, menos: 0, limite: 0, nao: 0 }; let n = 0;
+  week.forEach(r => { const v = r.itens.exercicio; if (isEx(v)) { c[v]++; n++; } });
+  if (!n) return '';
+  const msg = c.limite ? `<p>Em ${c.limite} dia(s) o exercício passou do combinado. Conte na consulta para ajustar juntos.</p>` : '';
+  return `<div class="notice ${c.limite ? 'notice-warn' : c.dentro >= n / 2 ? 'notice-safe' : 'notice-info'}"><p><b>Exercício nesta semana:</b> dentro do combinado em ${c.dentro} de ${n} dia(s) respondidos${c.menos ? `, menos que o combinado em ${c.menos}` : ''}${c.nao ? `, não fez em ${c.nao}` : ''}.</p>${msg}</div>`;
+}
+
+let trendObs = null, trendLastW = 0;
+function trendInnerWidth(svg) { const el = svg.parentElement; const cs = getComputedStyle(el); return Math.round(el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)); }
+function renderPainTrend() {
+  const svg = $('pain-trend-svg'); const t = todayISO(); const N = 28;
+  // Desenha na largura real do cartão: 13 no código = 13 px na tela (v2.3)
+  const W = Math.max(240, trendInnerWidth(svg) || 320);
+  trendLastW = W;
+  const H = 210, pl = 28, pr = 12, pt = 18, pb = 30, pw = W - pl - pr, ph = H - pt - pb;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
+  const days = Array.from({ length: N }, (_, i) => addDays(t, -(N - 1 - i)));
+  const x = i => pl + (i / (N - 1)) * pw, y = v => pt + ph - (v / 10) * ph;
+  let s = '';
+  [0, 5, 10].forEach(l => { s += `<line x1="${pl}" y1="${y(l)}" x2="${W - pr}" y2="${y(l)}" stroke="#e2e8f0"/><text x="${pl - 6}" y="${y(l) + 4}" text-anchor="end" fill="#64748b" font-size="13">${l}</text>`; });
+  const pts = days.map((d, i) => { const r = recordOn(d); return r && isNum(r.dor) ? { i, d, v: r.dor, r } : null; });
+  for (let i = 1; i < N; i++) if (pts[i] && pts[i - 1]) s += `<line x1="${x(i - 1)}" y1="${y(pts[i - 1].v)}" x2="${x(i)}" y2="${y(pts[i].v)}" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>`;
+  days.forEach((d, i) => { if (!pts[i]) s += `<line x1="${x(i)}" y1="${H - pb + 2}" x2="${x(i)}" y2="${H - pb + 6}" stroke="#94a3b8" stroke-width="1.5"/>`; });
+  pts.forEach(p => {
+    if (!p) return;
+    s += `<circle cx="${x(p.i)}" cy="${y(p.v)}" r="4" fill="${getPainColor(p.v)}" stroke="#0f172a" stroke-width="1.5"/>`;
+    if ((p.r.tags && p.r.tags.length) || p.r.nota) s += `<text x="${x(p.i)}" y="${y(p.v) - 9}" text-anchor="middle" font-size="10" fill="#4459A0" aria-hidden="true">▲</text>`;
+  });
+  [0, 9, 18, 27].forEach(i => { const anchor = i === 0 ? 'start' : i === 27 ? 'end' : 'middle'; s += `<text x="${x(i)}" y="${H - 8}" text-anchor="${anchor}" fill="#64748b" font-size="13">${brShort(days[i])}</text>`; });
+  s += `<g id="trend-hl"></g>`;
+  if (!pts.some(Boolean)) s += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="#64748b" font-size="14">Nenhum registro nas últimas 4 semanas</text>`;
+  svg.innerHTML = s;
+  // Resumo em texto para leitor de tela
+  const vals = pts.filter(Boolean).map(p => p.v);
+  svg.setAttribute('aria-label', vals.length ? `Dor nas últimas 4 semanas: ${vals.length} ${vals.length === 1 ? 'dia registrado' : 'dias registrados'}, média ${(vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1).replace('.', ',')}, entre ${Math.min(...vals)} e ${Math.max(...vals)}.` : 'Nenhum registro de dor nas últimas 4 semanas.');
+  // Toque: mostra o dia mais próximo (alvo por coluna, não por ponto)
+  const pick = ev => {
+    const rect = svg.getBoundingClientRect(); const cx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+    const i = Math.max(0, Math.min(N - 1, Math.round((cx - pl) / pw * (N - 1)))); const p = pts[i]; const hl = $('trend-hl'); if (!hl) return;
+    const wd = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][new Date(days[i] + 'T12:00:00').getDay()];
+    const lbl = `${wd}, ${brShort(days[i])} · ` + (p ? `dor ${p.v}${p.r.nota ? ' · com nota' : ''}${p.r.tags && p.r.tags.length ? ' · ' + p.r.tags.join(', ') : ''}` : 'sem registro');
+    hl.innerHTML = `<line x1="${x(i)}" y1="${pt}" x2="${x(i)}" y2="${H - pb}" stroke="#142c54" stroke-width="1" stroke-dasharray="3 3"/>` +
+      (p ? `<circle cx="${x(i)}" cy="${y(p.v)}" r="7" fill="${getPainColor(p.v)}" stroke="#0f172a" stroke-width="2"/>` : '');
+    let tip = $('trend-tip');
+    if (!tip) { tip = document.createElement('p'); tip.id = 'trend-tip'; tip.setAttribute('aria-live', 'polite'); tip.style.cssText = 'margin:8px 0 0;padding:8px 12px;border-radius:10px;background:#0d1e3a;color:#fff;font-size:0.8125rem;font-weight:500;text-align:center'; svg.after(tip); }
+    tip.textContent = lbl;
+  };
+  svg.onclick = pick; svg.ontouchmove = pick; svg.style.touchAction = 'pan-y';
+  if (!trendObs && window.ResizeObserver) {
+    trendObs = new ResizeObserver(() => { const w = trendInnerWidth(svg); if (w && Math.abs(w - trendLastW) > 4) renderPainTrend(); });
+    trendObs.observe(svg.parentElement);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Histórico
+   --------------------------------------------------------------------- */
+function weekStart(iso) { const d = dateOf(iso); const wd = (d.getDay() + 6) % 7; return addDays(iso, -wd); } // semana de segunda a domingo
+function renderHistoryList() {
+  const list = $('history-list');
+  const n = DB.registros.length;
+  $('hist-count-label').textContent = `${n} ${n === 1 ? 'registro diário' : 'registros diários'} · ${DB.semanais.length} ${DB.semanais.length === 1 ? 'checagem semanal' : 'checagens semanais'}`;
+  if (!n && !DB.semanais.length) {
+    list.innerHTML = `<div class="empty-state"><div class="empty-icon" aria-hidden="true">📅</div><h3 class="empty-title">Nenhum registro ainda</h3><p class="empty-desc">Seus registros aparecem aqui, do mais recente para o mais antigo.</p></div>`;
+    return;
+  }
+  const t = todayISO(), y = addDays(t, -1);
+  const all = [...DB.registros.map(r => r.data), ...DB.semanais.map(r => r.data)].sort();
+  const firstW = weekStart(all[0]); let ws = weekStart(all[all.length - 1] > t ? all[all.length - 1] : t);
+  const groups = [];
+  while (ws >= firstW) {
+    const we = addDays(ws, 6);
+    const ent = [...DB.registros.filter(r => r.data >= ws && r.data <= we).map(r => ({ k: 'd', r })), ...DB.semanais.filter(r => r.data >= ws && r.data <= we).map(r => ({ k: 'w', r }))]
+      .sort((a, b) => b.r.data.localeCompare(a.r.data) || (a.k === 'w' ? -1 : 1));
+    groups.push({ ws, we, ent }); ws = addDays(ws, -7);
+  }
+  list.innerHTML = groups.map(({ ws, we, ent }) => `<h3 class="week-head">Semana de ${brShort(ws)} a ${brShort(we)}</h3>` + (ent.length ? ent.map(({ k, r }) => {
+    if (k === 'w') {
+      const its = Object.entries(r.itens || {}).map(([id, v]) => ITEM[id] ? `${esc(ITEM[id].s)}: ${esc(answerLabel(ITEM[id], v, true) || v)}` : '').filter(Boolean);
+      return `<div class="history-card weekly"><div class="history-card-header"><div class="history-date">${br(r.data)} <small class="wk-lbl">Checagem semanal</small></div></div>
+        <div class="hist-weekly">${its.join(' · ')}</div></div>`;
+    }
+    const wd = WEEKDAYS[dateOf(r.data).getDay()];
+    const bars = ITEMS.filter(it => isNum(r.itens[it.id])).map(it => `<div class="mini-bar" title="${esc(it.s)}: ${esc(answerLabel(it, r.itens[it.id], false))}"><div class="mini-bar-fill dom-${it.dom}" style="height:${Math.max(15, (r.itens[it.id] / 3) * 100)}%"></div></div>`).join('');
+    const editable = r.data === t || r.data === y;
+    return `<div class="history-card"><div class="history-card-header">
+        <div class="history-date"><span>${br(r.data)}</span><small class="wd">${wd}</small>${r.data === t ? '<small>(Hoje)</small>' : ''}${r.retro ? '<span class="tag tag-retro">preenchido depois</span>' : ''}</div>
+        <span class="pain-badge" style="background-color:${isNum(r.dor) ? getPainColor(r.dor) : '#e2e8f0'};color:${isNum(r.dor) ? painTextColor(r.dor) : '#0f172a'}">Dor ${isNum(r.dor) ? r.dor : '–'}/10</span></div>
+      ${bars ? `<div class="mini-matrix" aria-hidden="true">${bars}</div>` : ''}
+      ${isEx(r.itens.exercicio) ? `<span class="tag ${r.itens.exercicio === 'limite' ? 'tag-warn' : ''}">Exercício: ${EX_LABEL[r.itens.exercicio].toLowerCase()}${r.exAcima === true ? ` · dor passou de ${corte()}` : ''}</span>` : ''}
+      ${(r.tags || []).map(tg => `<span class="tag">${esc(TAG[tg] || tg)}</span>`).join('')}
+      ${r.nota ? `<div class="hist-note">“${esc(r.nota)}”</div>` : ''}
+      ${editable ? `<div style="margin-top:10px"><button type="button" class="export-btn" onclick="switchTab('registrar');setFormDate('${r.data}');FLOW.screen='review';renderFlow();focusFlow()">Editar</button></div>` : ''}
+    </div>`;
+  }).join('') : '<p class="week-empty">Nenhum registro nesta semana.</p>')).join('');
+}
+
+/* ---------------------------------------------------------------------
+   Arquivos: salvar, compartilhar, cópia de segurança, restauração
+   --------------------------------------------------------------------- */
+function fileSlug() {
+  const n = (DB.perfil.nome || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  return n ? '_' + n.slice(0, 24) : '';
+}
+async function saveFile(filename, blob) {
+  try {
+    if (window.claude && typeof window.claude.use === 'function') {
+      const dl = await window.claude.use('downloads');
+      if (dl) { await dl.save({ filename, data: blob }); return true; }
+    }
+  } catch (e) { console.warn(e); }
+  const url = URL.createObjectURL(blob); const a = document.createElement('a');
+  a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  return true;
+}
+async function shareOrSave(filename, blob, title) {
+  try {
+    const file = new File([blob], filename, { type: blob.type });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title });
+      return true;
+    }
+  } catch (e) { if (e && e.name === 'AbortError') return false; }
+  return saveFile(filename, blob);
+}
+function backupBlob() { return new Blob([JSON.stringify({ ...DB, exportadoEm: new Date().toISOString(), app: 'MonitoraDOR' }, null, 1)], { type: 'application/json' }); }
+async function doBackup() {
+  const ok = await saveFile(`MonitoraDOR${fileSlug()}_copia_${todayISO()}.json`, backupBlob());
+  if (ok) { DB.meta.ultimoBackup = new Date().toISOString(); saveDB(); showToast('Cópia salva. Guarde o arquivo em local seguro.'); refreshAll(); if ($('tab-ajustes').classList.contains('active')) renderSettings(); }
+}
+async function sendToPhysio() {
+  if (!DB.registros.length) { showToast('Registre pelo menos um dia para poder enviar.'); return; }
+  const base = `MonitoraDOR${fileSlug()}_${todayISO()}`;
+  const json = new File([backupBlob()], base + '.json', { type: 'application/json' });
+  let pdf = null;
+  try { const [a, b] = ownReportRange(); pdf = new File([reportPdf(computeReport(DB, a, b))], base + '.pdf', { type: 'application/pdf' }); } catch (e) { console.error(e); }
+  const files = pdf ? [pdf, json] : [json];
+  let ok = false;
+  try {
+    if (navigator.canShare && navigator.canShare({ files })) { await navigator.share({ files, title: 'MonitoraDOR' }); ok = true; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  if (!ok) { for (const f of files) await saveFile(f.name, f); ok = true; }
+  DB.meta.ultimoBackup = new Date().toISOString(); saveDB(); refreshAll();
+  showToast('Pronto. Esse envio também serve como cópia de segurança.');
+}
+function mergeInto(target, incoming) {
+  let added = 0, updated = 0;
+  incoming.registros.forEach(r => {
+    const i = target.registros.findIndex(x => x.data === r.data);
+    if (i < 0) { target.registros.push(r); added++; }
+    else if ((r.salvoEm || '') > (target.registros[i].salvoEm || '')) { target.registros[i] = r; updated++; }
+  });
+  incoming.semanais.forEach(s => { if (!target.semanais.some(x => x.data === s.data)) { target.semanais.push(s); added++; } });
+  target.registros.sort((a, b) => a.data.localeCompare(b.data)); target.semanais.sort((a, b) => a.data.localeCompare(b.data));
+  ['nome', 'ultimaConsulta'].forEach(k => { if (!target.perfil[k] && incoming.perfil[k]) target.perfil[k] = incoming.perfil[k]; });
+  if (!target.perfil.focos.length) target.perfil.focos = incoming.perfil.focos;
+  if (!Object.keys(target.perfil.modos).length) target.perfil.modos = incoming.perfil.modos;
+  if (!target.perfil.combinado.dose && incoming.perfil.combinado && incoming.perfil.combinado.dose) target.perfil.combinado = incoming.perfil.combinado;
+  return { added, updated };
+}
+function readFileText(file) { return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result)); fr.onerror = rej; fr.readAsText(file); }); }
+
+/* Lê um arquivo enviado pelo paciente: cópia (.json) ou planilha (.csv) desta versão */
+function parsePatientFile(text) {
+  const trimmed = text.replace(/^\uFEFF/, '').trim();
+  if (trimmed.startsWith('{')) return normalizeDB(JSON.parse(trimmed));
+  const rows = parseCSV(trimmed); if (rows.length < 2) throw new Error('Arquivo vazio');
+  const head = rows[0].map(h => h.trim());
+  if (head[0] !== 'Paciente') throw new Error('Formato desconhecido');
+  const ix = k => head.indexOf(k); const db = blankDB();
+  rows.slice(1).forEach(c => {
+    const tipo = c[ix('Tipo')]; if (tipo !== 'diario' && tipo !== 'semanal') return;
+    const itens = {}; ITEMS.forEach(it => { const j = ix(it.id); const v = j >= 0 ? c[j] : ''; if (v !== '' && v !== undefined) itens[it.id] = isEx(v) ? v : Number(v); });
+    if (tipo === 'semanal') { db.semanais.push({ data: c[ix('Data')], itens, salvoEm: '' }); return; }
+    const ea = c[ix('Exercicio_dor_acima_corte')];
+    db.registros.push({ data: c[ix('Data')], itens, dor: c[ix('Dor_0_10')] === '' ? null : Number(c[ix('Dor_0_10')]), tags: (c[ix('Marcadores')] || '').split('|').filter(Boolean), nota: c[ix('Nota')] || '', retro: c[ix('Preenchido_depois')] === 'sim', salvoEm: '', exAcima: ea === 'sim' ? true : ea === 'nao' ? false : null });
+    if (!db.perfil.nome) db.perfil.nome = c[0];
+  });
+  db.registros.sort((x, y) => x.data.localeCompare(y.data));
+  return db;
+}
+function parseCSV(text) {
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',' || ch === ';') { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += ch;
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+
+function exportCSV() {
+  if (!DB.registros.length && !DB.semanais.length) { showToast('Registre pelo menos um dia para baixar a planilha.'); return; }
+  // texto livre entre aspas; prefixo ' neutraliza fórmulas (=, +, -, @) ao abrir no Excel/Sheets
+  const q = s => { let t = String(s); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
+  const nome = DB.perfil.nome || '';
+  const head = ['Paciente', 'Tipo', 'Data', 'Dia_semana', 'Dor_0_10', ...ITEMS.map(i => i.id), 'Exercicio_dor_acima_corte', 'Marcadores', 'Nota', 'Preenchido_depois'];
+  const cell = v => isNum(v) ? v : isEx(v) ? v : '';
+  const SEP = ';';
+  const lines = [head.join(SEP)];
+  DB.registros.forEach(r => lines.push([q(nome), 'diario', r.data, WEEKDAYS[dateOf(r.data).getDay()], isNum(r.dor) ? r.dor : '', ...ITEMS.map(i => cell(r.itens[i.id])), r.exAcima === true ? 'sim' : r.exAcima === false ? 'nao' : '', q((r.tags || []).join('|')), q(r.nota || ''), r.retro ? 'sim' : ''].join(SEP)));
+  DB.semanais.forEach(s => lines.push([q(nome), 'semanal', s.data, WEEKDAYS[dateOf(s.data).getDay()], '', ...ITEMS.map(i => cell(s.itens[i.id])), '', '', '', ''].join(SEP)));
+  saveFile(`MonitoraDOR${fileSlug()}_${todayISO()}.csv`, new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }))
+    .then(() => showToast('Planilha salva em Downloads.'));
+}
+
+/* Lembrete no calendário (.ics) */
+function downloadICS() {
+  const hora = DB.perfil.lembrete.hora || '21:00';
+  const ancora = DB.perfil.lembrete.ancora || '';
+  const [h, m] = hora.split(':');
+  const start = todayISO().replace(/-/g, '') + 'T' + h.padStart(2, '0') + m.padStart(2, '0') + '00';
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+  const desc = 'Abra o MonitoraDOR e faça o registro do dia (menos de 1 minuto).' + (ancora ? ` Combinado: logo depois de ${ancora}.` : '');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MonitoraDOR//PT-BR', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+    `UID:monitorador-${Date.now()}@monitorador`, `DTSTAMP:${stamp}`, `DTSTART:${start}`, 'DURATION:PT5M', 'RRULE:FREQ=DAILY',
+    'SUMMARY:Registrar o MonitoraDOR', `DESCRIPTION:${desc.replace(/[,;]/g, m2 => '\\' + m2)}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Registrar o MonitoraDOR', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  saveFile('lembrete_MonitoraDOR.ics', new Blob([ics], { type: 'text/calendar' }))
+    .then(() => showToast('Abra o arquivo baixado para adicionar o lembrete ao calendário.'));
+}
+
+/* ---------------------------------------------------------------------
+   Relatório clínico (cálculo)
+   --------------------------------------------------------------------- */
+function computeReport(data, start, end) {
+  const days = []; for (let d = start; d <= end; d = addDays(d, 1)) days.push(d);
+  const by = {}; data.registros.forEach(r => { if (r.data >= start && r.data <= end) by[r.data] = r; });
+  const recs = days.map(d => by[d]).filter(Boolean);
+  const withPain = recs.filter(r => isNum(r.dor));
+  let maxGap = 0, cur = 0; days.forEach(d => { if (by[d]) cur = 0; else { cur++; maxGap = Math.max(maxGap, cur); } });
+  const pv = withPain.map(r => r.dor); const med = median(pv);
+  const weeks = [];
+  for (let i = 0; i < days.length; i += 7) {
+    const ds = days.slice(i, i + 7); const v = ds.map(d => by[d]).filter(r => r && isNum(r.dor)).map(r => r.dor);
+    weeks.push({ ini: ds[0], fim: ds[ds.length - 1], dias: ds.length, n: v.length, mean: mean(v), sd: sd(v), min: v.length ? Math.min(...v) : null, max: v.length ? Math.max(...v) : null });
+  }
+  const flares = pv.length >= 7 ? withPain.filter(r => r.dor >= med + 2).map(r => r.data) : [];
+  const enough = withPain.length >= MIN_ASSOC;
+  const ids = ITEMS.filter(it => recs.some(r => isNum(r.itens[it.id]))).map(it => it.id);
+  const items = ids.map(id => {
+    const vals = recs.map(r => r.itens[id]).filter(isNum);
+    const o = { id, n: vals.length, mean: mean(vals), sd: sd(vals) };
+    o.lowVar = vals.length >= 5 && (o.sd == null || o.sd < 0.4);
+    if (enough) {
+      const pairs = withPain.filter(r => isNum(r.itens[id])).map(r => [r.itens[id], r.dor]);
+      const lo = pairs.filter(p => p[1] < med).map(p => p[0]), hi = pairs.filter(p => p[1] > med).map(p => p[0]);
+      if (lo.length >= 3 && hi.length >= 3) { o.diff = mean(lo) - mean(hi); o.nLo = lo.length; o.nHi = hi.length; }
+      if (pairs.length >= 10) { o.rho = spearman(pairs.map(p => p[0]), pairs.map(p => p[1])); o.nRho = pairs.length; }
+      const lag = [];
+      recs.forEach(r => { const nx = by[addDays(r.data, 1)]; if (isNum(r.itens[id]) && nx && isNum(nx.dor)) lag.push([r.itens[id], nx.dor]); });
+      if (lag.length >= 10) { o.rhoLag = spearman(lag.map(p => p[0]), lag.map(p => p[1])); o.nLag = lag.length; }
+    }
+    return o;
+  });
+  const hyp = items.filter(o => !o.lowVar && ((isNum(o.rho) && Math.abs(o.rho) >= 0.3) || (isNum(o.rhoLag) && Math.abs(o.rhoLag) >= 0.3)))
+    .sort((a, b) => Math.max(Math.abs(b.rho || 0), Math.abs(b.rhoLag || 0)) - Math.max(Math.abs(a.rho || 0), Math.abs(a.rhoLag || 0))).slice(0, 5);
+  const weekly = data.semanais.filter(s => s.data >= start && s.data <= end);
+  // Exercício: respostas, sessões acima do corte e dor do dia seguinte por resposta
+  const exRecs = recs.filter(r => isEx(r.itens.exercicio));
+  const ex = exRecs.length ? {
+    n: exRecs.length,
+    cats: EX_OPTS.map(([code, label]) => {
+      const rs = exRecs.filter(r => r.itens.exercicio === code);
+      const nx = rs.map(r => by[addDays(r.data, 1)]).filter(x => x && isNum(x.dor)).map(x => x.dor);
+      const same = rs.filter(r => isNum(r.dor)).map(r => r.dor);
+      return { code, label, n: rs.length, painSame: mean(same), painNext: mean(nx), nNext: nx.length };
+    }),
+    sessoes: exRecs.filter(r => ['dentro', 'menos', 'limite'].includes(r.itens.exercicio)).length,
+    acima: exRecs.filter(r => r.exAcima === true).length,
+    acimaInfo: exRecs.filter(r => typeof r.exAcima === 'boolean').length,
+    corte: Number((data.perfil.combinado || {}).corte) || 4,
+  } : null;
+  const events = recs.filter(r => (r.tags && r.tags.length) || r.nota);
+  return {
+    start, end, days, by, nDays: days.length, nRec: recs.length, adherence: days.length ? recs.length / days.length : 0, maxGap,
+    nRetro: recs.filter(r => r.retro).length, nPain: withPain.length, painMean: mean(pv), painSd: sd(pv), painMed: med,
+    painMin: pv.length ? Math.min(...pv) : null, painMax: pv.length ? Math.max(...pv) : null,
+    weeks, flares, enough, items, hyp, weekly, events, ex,
+    perfil: data.perfil
+  };
+}
+
+function rhoTxt(v, n) { return isNum(v) ? `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2).replace('.', ',')} (n=${n})` : '–'; }
+function hypSentence(o) {
+  const it = ITEM[o.id]; const parts = [];
+  if (isNum(o.rho) && Math.abs(o.rho) >= 0.3) parts.push(`no mesmo dia, ${o.rho < 0 ? 'valores mais altos acompanharam dor mais baixa' : 'valores mais altos acompanharam dor mais alta'} (ρ ${rhoTxt(o.rho, o.nRho)})`);
+  if (isNum(o.rhoLag) && Math.abs(o.rhoLag) >= 0.3) parts.push(`no dia seguinte, ${o.rhoLag < 0 ? 'valores mais altos precederam dor mais baixa' : 'valores mais altos precederam dor mais alta'} (ρ ${rhoTxt(o.rhoLag, o.nLag)})`);
+  return `${it.s}: ${parts.join('; ')}.`;
+}
+const CAVEAT = `Associações calculadas dentro da própria pessoa (Spearman), só com ${MIN_ASSOC} ou mais dias com dor registrada. São hipóteses para discutir na consulta, não causas: com poucos dias e vários itens, correlações ao acaso são esperadas; a dor também pode influenciar os itens (causalidade reversa); itens com pouca variação não informam. "Dia seguinte" = item no dia D comparado com a dor no dia D+1.`;
+
+/* ---------------------------------------------------------------------
+   Relatório clínico (HTML na tela)
+   --------------------------------------------------------------------- */
+let proData = null;   // dados abertos na Área do profissional (ou os próprios)
+let proIsOwn = false;
+
+function openReport(data, own) {
+  proData = data; proIsOwn = own;
+  const last = data.registros.length ? data.registros[data.registros.length - 1].data : todayISO();
+  const first = data.registros.length ? data.registros[0].data : addDays(last, -27);
+  let ini = data.perfil.ultimaConsulta && data.perfil.ultimaConsulta < last ? data.perfil.ultimaConsulta : addDays(last, -27);
+  if (ini < first) ini = first;
+  $('pro-ini').value = ini; $('pro-fim').value = last;
+  $('pro-title').textContent = own ? 'Meu relatório' : `Relatório de ${data.perfil.nome || 'paciente'}`;
+  $('pro-sub').textContent = `${data.registros.length} registros diários, de ${br(first)} a ${br(last)}.`;
+  switchTab('pro'); renderReport();
+}
+function currentReport() {
+  let a = $('pro-ini').value, b = $('pro-fim').value;
+  if (!a || !b) return null; if (a > b) [a, b] = [b, a];
+  return computeReport(proData, a, b);
+}
+function renderReport() {
+  const R = currentReport(); if (!R) return;
+  const el = $('pro-report');
+  const name = esc(R.perfil.nome || 'Paciente');
+  const wRows = R.weeks.map(w => `<tr><td>${brShort(w.ini)}–${brShort(w.fim)}</td><td>${w.n}/${w.dias}</td><td>${fmt(w.mean)}</td><td>${fmt(w.sd)}</td><td>${isNum(w.min) ? w.min + '–' + w.max : '–'}</td></tr>`).join('');
+  const iRows = R.items.map(o => `<tr><td>${esc(ITEM[o.id].s)}${o.lowVar ? ' <span class="tag">pouca variação</span>' : ''}</td><td>${o.n}</td><td>${fmt(o.mean)}</td><td>${fmt(o.sd)}</td>
+    <td>${isNum(o.diff) ? (o.diff >= 0 ? '+' : '−') + fmt(Math.abs(o.diff)) : '–'}</td><td>${rhoTxt(o.rho, o.nRho)}</td><td>${rhoTxt(o.rhoLag, o.nLag)}</td></tr>`).join('');
+  const wk = R.weekly.length ? `<h3>Checagens semanais</h3><div class="scroll"><table><tr><th>Data</th><th>Respostas (0–3)</th></tr>${R.weekly.map(s => `<tr><td>${br(s.data)}</td><td style="text-align:left">${[
+    ...Object.entries(s.itens).map(([id, v]) => ITEM[id] ? `${esc(ITEM[id].s)} ${v}` : '')].filter(Boolean).join(' · ')}</td></tr>`).join('')}</table></div>` : '';
+  const ev = R.events.length ? `<h3>Marcadores e notas do período</h3><div class="scroll"><table><tr><th>Data</th><th>Dor</th><th style="text-align:left">Marcadores / nota</th></tr>${R.events.map(r => `<tr><td>${br(r.data)}</td><td>${isNum(r.dor) ? r.dor : '–'}</td><td style="text-align:left">${(r.tags || []).map(t => esc(TAG[t] || t)).join(', ')}${r.nota ? (r.tags.length ? ' · ' : '') + '“' + esc(r.nota) + '”' : ''}</td></tr>`).join('')}</table></div>` : '';
+  const focos = (R.perfil.focos || []).filter(id => ITEM[id]).map(id => ITEM[id].s);
+  el.innerHTML = `
+    <p><b>${name}</b> · período ${br(R.start)} a ${br(R.end)} (${R.nDays} dias)${focos.length ? ` · foco combinado: ${esc(focos.join(', '))}` : ''}</p>
+    <h3>Adesão</h3>
+    <p>${R.nRec} de ${R.nDays} dias registrados (${Math.round(R.adherence * 100)}%). Maior sequência sem registro: ${R.maxGap} dia(s). Preenchidos depois do dia: ${R.nRetro}.</p>
+    <h3>Dor (0–10)</h3>
+    <p>Média ${fmt(R.painMean)} · DP ${fmt(R.painSd)} · mediana ${fmt(R.painMed)} · amplitude ${isNum(R.painMin) ? R.painMin + '–' + R.painMax : '–'} (n=${R.nPain}).
+    ${R.flares.length ? ` Dias de pico (≥ mediana + 2): ${R.flares.map(brShort).join(', ')}.` : ''}</p>
+    <svg id="rep-chart" viewBox="0 0 640 220" style="width:100%;height:auto" role="img" aria-label="Linha do tempo da dor"></svg>
+    <div class="scroll"><table><tr><th>Semana</th><th>Dias</th><th>Média</th><th>DP</th><th>Mín–máx</th></tr>${wRows}</table></div>
+    ${exReportHTML(R)}
+    <h3>Fatores (0–3) e relação com a dor</h3>
+    ${R.enough ? (R.hyp.length ? `<div class="notice notice-info"><p><b>Hipóteses a explorar na consulta</b> (as 5 mais fortes com |ρ| ≥ 0,3):</p>${R.hyp.map(o => `<p>• ${esc(hypSentence(o))}</p>`).join('')}</div>` : `<p>Nenhum item mostrou associação |ρ| ≥ 0,3 com a dor neste período.</p>`)
+      : `<p class="notice notice-warn">Associações com a dor aparecem a partir de ${MIN_ASSOC} dias com dor registrada no período (agora: ${R.nPain}).</p>`}
+    <div class="scroll"><table><tr><th>Item</th><th>n</th><th>Média</th><th>DP</th><th title="Média do item nos dias de dor abaixo da mediana menos a média nos dias acima">Baixa − alta dor</th><th>ρ mesmo dia</th><th>ρ dia seguinte</th></tr>${iRows}</table></div>
+    <p class="caveat">${esc(CAVEAT)}</p>
+    ${wk}${ev}`;
+  drawReportSVG(R);
+}
+function exReportHTML(R) {
+  if (!R.ex) return '';
+  const e = R.ex;
+  return `<h3>Exercício</h3>
+    <p>Corte de dor durante o exercício: ${e.corte}/10. Sessões com dor acima de ${e.corte}: ${e.acima} de ${e.acimaInfo} com essa informação.</p>
+    <div class="scroll"><table><tr><th>Resposta</th><th>Dias</th><th>Dor no dia</th><th>Dor no dia seguinte</th></tr>
+    ${e.cats.map(c => `<tr><td>${c.label}</td><td>${c.n}</td><td>${fmt(c.painSame)}</td><td>${fmt(c.painNext)}${c.nNext ? ` (n=${c.nNext})` : ''}</td></tr>`).join('')}</table></div>
+    <p class="caveat">Médias descritivas, sem teste estatístico. Útil para ver se dias acima do limite são seguidos de dor mais alta (padrão de excesso e colapso).</p>`;
+}
+function exReportPdf(doc, R) {
+  if (!R.ex) return;
+  const e = R.ex;
+  doc.h2('Exercício');
+  doc.para(`Corte de dor durante o exercício: ${e.corte}/10. Sessões com dor acima de ${e.corte}: ${e.acima} de ${e.acimaInfo} com essa informação.`);
+  doc.table(['Resposta', 'Dias', 'Dor no dia', 'Dor no dia seguinte'], e.cats.map(c => [c.label, c.n, fmt(c.painSame), fmt(c.painNext) + (c.nNext ? ` (n=${c.nNext})` : '')]), [0.4, 0.15, 0.2, 0.25]);
+  doc.para('Médias descritivas, sem teste estatístico. Útil para ver se dias acima do limite são seguidos de dor mais alta (padrão de excesso e colapso).', 11.5, '#64748b');
+}
+function drawReportSVG(R) {
+  const svg = $('rep-chart'); if (!svg) return;
+  const W = 640, H = 220, pl = 30, pr = 10, pt = 18, pb = 34, pw = W - pl - pr, ph = H - pt - pb, N = R.days.length;
+  const x = i => pl + (N > 1 ? (i / (N - 1)) * pw : pw / 2), y = v => pt + ph - (v / 10) * ph;
+  let s = '';
+  [0, 5, 10].forEach(l => { s += `<line x1="${pl}" y1="${y(l)}" x2="${W - pr}" y2="${y(l)}" stroke="#edf2f7"/><text x="${pl - 6}" y="${y(l) + 3}" text-anchor="end" font-size="10" fill="#94a3b8">${l}</text>`; });
+  if (isNum(R.painMed)) s += `<line x1="${pl}" y1="${y(R.painMed)}" x2="${W - pr}" y2="${y(R.painMed)}" stroke="#4459A0" stroke-dasharray="4,4" opacity=".5"/>`;
+  const pts = R.days.map((d, i) => { const r = R.by[d]; return r && isNum(r.dor) ? { i, v: r.dor, r, d } : null; });
+  R.days.forEach((d, i) => { if (!R.by[d]) s += `<rect x="${x(i) - 2}" y="${H - pb + 2}" width="4" height="4" fill="#cbd5e1"/>`; });
+  for (let i = 1; i < N; i++) if (pts[i] && pts[i - 1]) s += `<line x1="${x(i - 1)}" y1="${y(pts[i - 1].v)}" x2="${x(i)}" y2="${y(pts[i].v)}" stroke="#cbd5e1" stroke-width="2.5"/>`;
+  pts.forEach(p => { if (!p) return; s += `<circle cx="${x(p.i)}" cy="${y(p.v)}" r="4" fill="${getPainColor(p.v)}"><title>${br(p.d)}: ${p.v}</title></circle>`;
+    if ((p.r.tags && p.r.tags.length) || p.r.nota) s += `<text x="${x(p.i)}" y="${pt - 4}" text-anchor="middle" font-size="10" fill="#4459A0">▲</text>`; });
+  const step = Math.max(1, Math.ceil(N / 8));
+  R.days.forEach((d, i) => { if (i % step === 0 || i === N - 1) s += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" font-size="9.5" fill="#64748b">${brShort(d)}</text>`; });
+  svg.innerHTML = s;
+}
+
+/* ---------------------------------------------------------------------
+   Relatório clínico (PDF multipágina, gerado no aparelho)
+   --------------------------------------------------------------------- */
+function buildPdf(jpegs) {
+  const enc = new TextEncoder(); const chunks = []; let off = 0; const offsets = [];
+  const add = b => { chunks.push(b); off += b.length; }; const s = str => add(enc.encode(str));
+  const n = jpegs.length; const obj = id => { offsets[id] = off; };
+  s('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  obj(1); s('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  const kids = jpegs.map((_, i) => `${3 + i * 3} 0 R`).join(' ');
+  obj(2); s(`2 0 obj\n<< /Type /Pages /Kids [${kids}] /Count ${n} >>\nendobj\n`);
+  jpegs.forEach((j, i) => {
+    const p = 3 + i * 3, c = p + 1, im = p + 2; const content = `q\n595.28 0 0 841.89 0 0 cm\n/Im${i} Do\nQ\n`;
+    obj(p); s(`${p} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im${i} ${im} 0 R >> >> /Contents ${c} 0 R >>\nendobj\n`);
+    obj(c); s(`${c} 0 obj\n<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`);
+    obj(im); s(`${im} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${j.w} /Height ${j.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${j.bytes.length} >>\nstream\n`); add(j.bytes); s('\nendstream\nendobj\n');
+  });
+  const total = 3 + n * 3; const xref = off;
+  s(`xref\n0 ${total}\n0000000000 65535 f \n`);
+  for (let i = 1; i < total; i++) s(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+  s(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(chunks, { type: 'application/pdf' });
+}
+
+class Page {
+  constructor(doc) { this.W = 1000; this.H = 1414; this.M = 48; const c = document.createElement('canvas'); c.width = this.W; c.height = this.H; this.c = c; this.x = c.getContext('2d'); this.x.fillStyle = '#fff'; this.x.fillRect(0, 0, this.W, this.H); this.y = this.M; this.doc = doc; }
+}
+class PdfDoc {
+  constructor(title, sub) { this.pages = []; this.title = title; this.sub = sub; this.newPage(true); }
+  get p() { return this.pages[this.pages.length - 1]; }
+  get ctx() { return this.p.x; }
+  newPage(first) {
+    const p = new Page(this); this.pages.push(p); const x = p.x;
+    const hh = first ? 110 : 56;
+    const g = x.createLinearGradient(0, 0, p.W, hh); g.addColorStop(0, '#091325'); g.addColorStop(0.55, '#0e2246'); g.addColorStop(1, '#18386b');
+    x.fillStyle = g; x.fillRect(0, 0, p.W, hh);
+    x.strokeStyle = '#10B981'; x.lineWidth = 3.5; x.lineCap = 'round';
+    const ix = 46, iy = first ? 30 : 12; [[8, 0], [22, 7], [32, 13], [20, 19], [10, 26]].forEach(([h, dx]) => { x.beginPath(); x.moveTo(ix + dx, iy + 16 - h / 2); x.lineTo(ix + dx, iy + 16 + h / 2); x.stroke(); });
+    x.fillStyle = '#fff'; x.font = `bold ${first ? 26 : 18}px Inter, sans-serif`; x.textAlign = 'left';
+    x.fillText(this.title, 90, first ? 52 : 36);
+    if (first) { x.fillStyle = 'rgba(255,255,255,0.82)'; x.font = '14px Inter, sans-serif'; x.fillText(this.sub, 90, 80); }
+    p.y = hh + 30;
+  }
+  ensure(h) { if (this.p.y + h > this.p.H - 90) this.newPage(false); }
+  font(size, weight = 400) { this.ctx.font = `${weight} ${size}px Inter, sans-serif`; }
+  wrap(text, maxW) {
+    const words = String(text).split(' '); const lines = []; let cur = '';
+    words.forEach(w => { const t = cur ? cur + ' ' + w : w; if (this.ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; });
+    if (cur) lines.push(cur); return lines;
+  }
+  h2(t) { this.ensure(50); this.p.y += 10; this.font(19, 700); this.ctx.fillStyle = '#0f172a'; this.ctx.fillText(t, this.p.M, this.p.y + 18); this.p.y += 34; }
+  para(t, size = 14, color = '#334155', weight = 400) {
+    this.font(size, weight); const lines = this.wrap(t, this.p.W - 2 * this.p.M); const lh = size * 1.45;
+    lines.forEach(l => { this.ensure(lh); this.font(size, weight); this.ctx.fillStyle = color; this.ctx.fillText(l, this.p.M, this.p.y + size); this.p.y += lh; });
+    this.p.y += 6;
+  }
+  box(lines, bg, fg) {
+    this.font(14); const W = this.p.W - 2 * this.p.M - 28; const all = lines.flatMap(l => this.wrap(l, W)); const h = all.length * 20 + 24;
+    this.ensure(h); const x = this.ctx; x.fillStyle = bg; x.fillRect(this.p.M, this.p.y, this.p.W - 2 * this.p.M, h);
+    x.fillStyle = fg; all.forEach((l, i) => x.fillText(l, this.p.M + 14, this.p.y + 28 + i * 20)); this.p.y += h + 12;
+  }
+  table(head, rows, widths, opts = {}) {
+    const M = this.p.M, total = this.p.W - 2 * M; const ws = widths.map(w => w * total); const rh = 24;
+    const drawHead = () => { const x = this.ctx; x.fillStyle = '#f1f5f9'; x.fillRect(M, this.p.y, total, rh); this.font(12, 700); x.fillStyle = '#475569';
+      let cx = M; head.forEach((h, i) => { x.textAlign = i === 0 || opts.leftCols?.includes(i) ? 'left' : 'right'; x.fillText(h, x.textAlign === 'left' ? cx + 6 : cx + ws[i] - 6, this.p.y + 16); cx += ws[i]; }); x.textAlign = 'left'; this.p.y += rh; };
+    this.ensure(rh * 2); drawHead();
+    rows.forEach((r, ri) => {
+      this.font(12.5); const cellLines = r.map((c, i) => (i === 0 || opts.leftCols?.includes(i)) ? this.wrap(String(c), ws[i] - 12) : [String(c)]);
+      const h = Math.max(1, ...cellLines.map(l => l.length)) * 17 + 8;
+      if (this.p.y + h > this.p.H - 90) { this.newPage(false); drawHead(); }
+      const x = this.ctx; if (ri % 2) { x.fillStyle = '#fafbfc'; x.fillRect(M, this.p.y, total, h); }
+      this.font(12.5); x.fillStyle = '#1e293b'; let cx = M;
+      cellLines.forEach((ls, i) => { const left = i === 0 || opts.leftCols?.includes(i); x.textAlign = left ? 'left' : 'right'; ls.forEach((l, li) => x.fillText(l, left ? cx + 6 : cx + ws[i] - 6, this.p.y + 17 + li * 17)); cx += ws[i]; });
+      x.textAlign = 'left'; x.strokeStyle = '#edf2f7'; x.lineWidth = 1; x.beginPath(); x.moveTo(M, this.p.y + h); x.lineTo(M + total, this.p.y + h); x.stroke();
+      this.p.y += h;
+    });
+    this.p.y += 12;
+  }
+  painChart(R) {
+    const h = 300; this.ensure(h + 10); const x = this.ctx; const M = this.p.M; const top = this.p.y;
+    const pl = M + 36, pr = this.p.W - M - 10, pt = top + 22, pb = top + h - 40, pw = pr - pl, ph = pb - pt, N = R.days.length;
+    const X = i => pl + (N > 1 ? (i / (N - 1)) * pw : pw / 2), Y = v => pb - (v / 10) * ph;
+    x.lineWidth = 1; this.font(12);
+    [0, 2, 4, 6, 8, 10].forEach(l => { x.strokeStyle = '#edf2f7'; x.beginPath(); x.moveTo(pl, Y(l)); x.lineTo(pr, Y(l)); x.stroke(); x.fillStyle = '#94a3b8'; x.textAlign = 'right'; x.fillText(l, pl - 8, Y(l) + 4); });
+    if (isNum(R.painMed)) { x.setLineDash([6, 6]); x.strokeStyle = 'rgba(68,89,160,0.55)'; x.beginPath(); x.moveTo(pl, Y(R.painMed)); x.lineTo(pr, Y(R.painMed)); x.stroke(); x.setLineDash([]); }
+    const pts = R.days.map((d, i) => { const r = R.by[d]; return r && isNum(r.dor) ? { i, v: r.dor, r } : null; });
+    R.days.forEach((d, i) => { if (!R.by[d]) { x.fillStyle = '#cbd5e1'; x.fillRect(X(i) - 3, pb + 6, 6, 6); } });
+    x.strokeStyle = '#cbd5e1'; x.lineWidth = 3;
+    for (let i = 1; i < N; i++) if (pts[i] && pts[i - 1]) { x.beginPath(); x.moveTo(X(i - 1), Y(pts[i - 1].v)); x.lineTo(X(i), Y(pts[i].v)); x.stroke(); }
+    pts.forEach(p => { if (!p) return; x.fillStyle = getPainColor(p.v); x.beginPath(); x.arc(X(p.i), Y(p.v), 5.5, 0, Math.PI * 2); x.fill();
+      if ((p.r.tags && p.r.tags.length) || p.r.nota) { x.fillStyle = '#4459A0'; x.textAlign = 'center'; this.font(12); x.fillText('▲', X(p.i), pt - 6); } });
+    const step = Math.max(1, Math.ceil(N / 10)); x.fillStyle = '#64748b'; x.textAlign = 'center'; this.font(11.5);
+    R.days.forEach((d, i) => { if (i % step === 0 || i === N - 1) x.fillText(brShort(d), X(i), pb + 30); });
+    x.textAlign = 'left'; this.p.y = top + h;
+    this.para('Linha tracejada = mediana do período · quadrados cinza = dias sem registro · ▲ = dia com marcador ou nota.', 11.5, '#64748b');
+  }
+  finish(footer) {
+    const n = this.pages.length;
+    this.pages.forEach((p, i) => { const x = p.x; x.font = '11px Inter, sans-serif'; x.fillStyle = '#94a3b8'; x.textAlign = 'center';
+      footer.forEach((l, li) => x.fillText(l, p.W / 2, p.H - 52 + li * 15)); x.fillText(`Página ${i + 1} de ${n}`, p.W / 2, p.H - 52 + footer.length * 15); x.textAlign = 'left'; });
+    return this.pages.map(p => { const url = p.c.toDataURL('image/jpeg', 0.9); const bin = atob(url.split(',')[1]); const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return { bytes, w: p.W, h: p.H }; });
+  }
+}
+
+function reportPdf(R) {
+  const nome = R.perfil.nome || 'Paciente';
+  const doc = new PdfDoc('MonitoraDOR · Relatório para a consulta', `${nome} · ${br(R.start)} a ${br(R.end)} · emitido em ${br(todayISO())}`);
+  const focos = (R.perfil.focos || []).filter(id => ITEM[id]).map(id => ITEM[id].s);
+  doc.h2('Adesão');
+  doc.para(`${R.nRec} de ${R.nDays} dias registrados (${Math.round(R.adherence * 100)}%). Maior sequência sem registro: ${R.maxGap} dia(s). Preenchidos depois do dia: ${R.nRetro}.${focos.length ? ' Foco combinado: ' + focos.join(', ') + '.' : ''}`);
+  doc.h2('Dor (0–10)');
+  doc.para(`Média ${fmt(R.painMean)} · DP ${fmt(R.painSd)} · mediana ${fmt(R.painMed)} · amplitude ${isNum(R.painMin) ? R.painMin + '–' + R.painMax : '–'} (n=${R.nPain}).${R.flares.length ? ' Dias de pico (≥ mediana + 2): ' + R.flares.map(brShort).join(', ') + '.' : ''}`);
+  doc.painChart(R);
+  doc.table(['Semana', 'Dias', 'Média', 'DP', 'Mín–máx'], R.weeks.map(w => [`${brShort(w.ini)}–${brShort(w.fim)}`, `${w.n}/${w.dias}`, fmt(w.mean), fmt(w.sd), isNum(w.min) ? `${w.min}–${w.max}` : '–']), [0.36, 0.16, 0.16, 0.16, 0.16]);
+  exReportPdf(doc, R);
+  doc.h2('Fatores (0–3) e relação com a dor');
+  if (R.enough) {
+    if (R.hyp.length) doc.box(['Hipóteses a explorar na consulta (as 5 mais fortes com |ρ| ≥ 0,3):', ...R.hyp.map(o => '• ' + hypSentence(o))], '#eff6ff', '#1e3a8a');
+    else doc.para('Nenhum item mostrou associação |ρ| ≥ 0,3 com a dor neste período.');
+  } else doc.box([`Associações com a dor aparecem a partir de ${MIN_ASSOC} dias com dor registrada no período (agora: ${R.nPain}).`], '#fffbeb', '#78350f');
+  doc.table(['Item', 'n', 'Média', 'DP', 'Baixa − alta dor', 'ρ mesmo dia', 'ρ dia seguinte'],
+    R.items.map(o => [ITEM[o.id].s + (o.lowVar ? ' (pouca variação)' : ''), o.n, fmt(o.mean), fmt(o.sd), isNum(o.diff) ? (o.diff >= 0 ? '+' : '−') + fmt(Math.abs(o.diff)) : '–', rhoTxt(o.rho, o.nRho), rhoTxt(o.rhoLag, o.nLag)]),
+    [0.27, 0.06, 0.09, 0.08, 0.15, 0.175, 0.175]);
+  doc.para(CAVEAT, 11.5, '#64748b');
+  if (R.weekly.length) {
+    doc.h2('Checagens semanais');
+    doc.table(['Data', 'Respostas (0–3)'], R.weekly.map(s => [br(s.data), [...Object.entries(s.itens).map(([id, v]) => ITEM[id] ? `${ITEM[id].s} ${v}` : '')].filter(Boolean).join(' · ')]), [0.18, 0.82], { leftCols: [1] });
+  }
+  if (R.events.length) {
+    doc.h2('Marcadores e notas');
+    doc.table(['Data', 'Dor', 'Marcadores / nota'], R.events.map(r => [br(r.data), isNum(r.dor) ? r.dor : '–', [(r.tags || []).map(t => TAG[t] || t).join(', '), r.nota ? `“${r.nota}”` : ''].filter(Boolean).join(' · ')]), [0.16, 0.08, 0.76], { leftCols: [2] });
+  }
+  const pages = doc.finish(['Ferramenta complementar de acompanhamento. Não substitui avaliação, diagnóstico ou tratamento profissional.', 'MonitoraDOR · Tiago Batschauer, MSc · CREFITO 395.368-F · @combatedor']);
+  return buildPdf(pages);
+}
+async function downloadReportPdf(data, start, end) {
+  const R = computeReport(data, start, end);
+  showToast('Gerando o relatório em PDF...');
+  await new Promise(r => setTimeout(r, 60));
+  try {
+    const blob = reportPdf(R);
+    const slug = (data.perfil.nome || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_').slice(0, 24);
+    await shareOrSave(`MonitoraDOR_Relatorio${slug ? '_' + slug : ''}_${todayISO()}.pdf`, blob, 'Relatório MonitoraDOR');
+  } catch (e) { console.error(e); showToast('Não foi possível gerar o PDF. Tente novamente.'); }
+}
+function ownReportRange() {
+  const last = DB.registros.length ? DB.registros[DB.registros.length - 1].data : todayISO();
+  const first = DB.registros.length ? DB.registros[0].data : last;
+  let ini = DB.perfil.ultimaConsulta && DB.perfil.ultimaConsulta < last ? DB.perfil.ultimaConsulta : addDays(last, -27);
+  if (ini < first) ini = first;
+  return [ini, last];
+}
+
+/* ---------------------------------------------------------------------
+   Ajustes
+   --------------------------------------------------------------------- */
+function renderSettings() {
+  const P = DB.perfil;
+  $('cfg-nome').value = P.nome || '';
+  $('cfg-hora').value = P.lembrete.hora || '21:00'; $('cfg-ancora').value = P.lembrete.ancora || '';
+  renderStorageStatus();
+}
+function renderStorageStatus() {
+  let cls = 'notice-safe', msg;
+  const last = DB.meta.ultimoBackup ? br(DB.meta.ultimoBackup.slice(0, 10)) : null;
+  if (ENV.inApp) { cls = 'notice-warn'; msg = `<b>Abra no ${ENV.ios ? 'Safari' : 'Chrome'} antes de começar.</b> Aqui dentro de outro aplicativo (WhatsApp, Instagram etc.), os registros podem sumir.`; }
+  else if (ENV.ios && !ENV.standalone) { cls = 'notice-warn'; msg = '<b>Registre sempre pelo ícone na Tela de Início.</b> No Safari, os dados ficam separados e podem ser apagados se ele ficar 7 dias sem uso.'; }
+  else if (!last || diffDays(DB.meta.ultimoBackup.slice(0, 10), todayISO()) >= 14) { cls = 'notice-warn'; msg = `<b>Faça uma cópia de segurança.</b> Seus registros só existem neste celular. Última cópia: ${last || 'nunca'}.`; }
+  else msg = `<b>Cópia de segurança em dia</b> (${last}).`;
+  $('storage-status').innerHTML = `<div class="notice ${cls}" style="margin-bottom:12px"><p>${msg}</p></div>`;
+}
+
+/* ---- Área do fisioterapeuta (protegida por código) ---- */
+let fisioUnlocked = false;
+function openFisio() {
+  switchTab('fisio');
+}
+function renderFisio() {
+  $('fisio-lock').style.display = fisioUnlocked ? 'none' : 'block';
+  $('fisio-body').style.display = fisioUnlocked ? 'block' : 'none';
+  if (!fisioUnlocked) { $('fisio-pin').value = ''; setTimeout(() => $('fisio-pin').focus(), 50); return; }
+  const P = DB.perfil, C = P.combinado;
+  $('cfg-consulta').value = P.ultimaConsulta || '';
+  $('cfg-corte').value = corte(); void C;
+  $('cfg-focos').innerHTML = ITEMS.filter(i => modoOf(i.id) === 'diario' && i.tipo !== 'exercicio').map(i => `<button type="button" class="chip ${P.focos.includes(i.id) ? 'selected' : ''}" aria-pressed="${P.focos.includes(i.id)}" onclick="toggleFoco('${i.id}')">${esc(i.s)}</button>`).join('');
+  $('cfg-modos').innerHTML = ITEMS.map(i => {
+    const opts = i.tipo === 'exercicio' ? [['diario', 'Todo dia'], ['off', 'Não perguntar']] : [['diario', 'Todo dia'], ['semanal', 'Uma vez por semana'], ['off', 'Não perguntar']];
+    return `<div class="set-row"><span>${esc(i.s)} <span style="color:${DOMAINS[i.dom].color};font-size:0.72rem;font-weight:700">${DOMAINS[i.dom].short}</span></span>
+    <select class="select-input" onchange="setModo('${i.id}', this.value)">${opts.map(([v, l]) => `<option value="${v}" ${modoOf(i.id) === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>`;
+  }).join('');
+  $('cfg-code-out').value = '';
+}
+function tryUnlock() {
+  if ($('fisio-pin').value.trim() === PIN) { fisioUnlocked = true; renderFisio(); }
+  else { showToast('Código incorreto.'); $('fisio-pin').value = ''; }
+}
+function lockFisio() { fisioUnlocked = false; switchTab('ajustes'); }
+function toggleFoco(id) {
+  const f = DB.perfil.focos; const i = f.indexOf(id);
+  if (i >= 0) f.splice(i, 1); else { if (f.length >= 2) { showToast('Escolha no máximo 2 focos.'); return; } f.push(id); }
+  saveDB(); renderFisio();
+}
+function setModo(id, v) {
+  const prev = modoOf(id); DB.perfil.modos[id] = v;
+  if (!dailyItems().length) { DB.perfil.modos[id] = prev; showToast('Deixe pelo menos um item para todo dia.'); renderFisio(); return; }
+  if (v !== 'diario') DB.perfil.focos = DB.perfil.focos.filter(f => f !== id);
+  saveDB(); renderFisio(); loadFormFor(form.date || defaultFormDate()); renderWeekly();
+}
+
+/* Código de configuração: leva o "combinado" do celular do fisioterapeuta para o do paciente, colado como texto */
+function b64e(str) { const b = new TextEncoder().encode(str); let s = ''; b.forEach(x => { s += String.fromCharCode(x); }); return btoa(s); }
+function b64d(str) { const s = atob(str); const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return new TextDecoder().decode(b); }
+function makeConfigCode() {
+  const P = DB.perfil;
+  const cfg = { v: 1, u: P.ultimaConsulta || '', c: P.combinado, f: P.focos, m: P.modos };
+  return 'MDOR-' + b64e(JSON.stringify(cfg));
+}
+function applyConfigCode(code) {
+  const m = String(code || '').replace(/\s+/g, '').match(/MDOR-([A-Za-z0-9+/=]+)/);
+  if (!m) throw new Error('código inválido');
+  const cfg = JSON.parse(b64d(m[1]));
+  const P = DB.perfil;
+  if (cfg.u !== undefined) P.ultimaConsulta = cfg.u;
+  if (cfg.c) P.combinado = { dose: String(cfg.c.dose || '').slice(0, 120), corte: Number(cfg.c.corte) || 4, ajuste: String(cfg.c.ajuste || '').slice(0, 120) };
+  if (Array.isArray(cfg.f)) P.focos = cfg.f.filter(id => ITEM[id]).slice(0, 2);
+  if (cfg.m && typeof cfg.m === 'object') { P.modos = {}; Object.entries(cfg.m).forEach(([id, v]) => { if (ITEM[id] && ['diario', 'semanal', 'off'].includes(v)) P.modos[id] = v; }); }
+  if (!dailyItems().length) P.modos = {};
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) { return false; }
+}
+
+function bindSettings() {
+  const P = () => DB.perfil;
+  $('cfg-nome').addEventListener('change', e => { P().nome = e.target.value.trim(); saveDB(); });
+  $('cfg-hora').addEventListener('change', e => { P().lembrete.hora = e.target.value; saveDB(); });
+  $('cfg-ancora').addEventListener('change', e => { P().lembrete.ancora = e.target.value.trim(); saveDB(); });
+  $('ics-btn').addEventListener('click', downloadICS);
+  $('backup-btn').addEventListener('click', doBackup);
+  $('restore-input').addEventListener('change', async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    try {
+      const inc = parsePatientFile(await readFileText(f));
+      const { added, updated } = mergeInto(DB, inc);
+      if (saveDB()) { showToast(`Cópia restaurada. ${added} ${added === 1 ? 'registro foi adicionado' : 'registros foram adicionados'}${updated ? ` e ${updated} atualizado(s)` : ''}. Nada foi apagado.`); refreshAll(); renderSettings(); loadFormFor(form.date); }
+    } catch (err) { console.error(err); showToast('Não consegui ler este arquivo.'); }
+  });
+  $('code-apply-btn').addEventListener('click', () => {
+    try { applyConfigCode($('code-in').value); saveDB(); $('code-in').value = ''; loadFormFor(form.date || defaultFormDate()); refreshAll(); showToast('Configuração aplicada.'); }
+    catch (err) { showToast('Esse código não funcionou. Copie a mensagem inteira, do MDOR até o fim.'); }
+  });
+  $('fisio-open-btn').addEventListener('click', openFisio);
+  $('fisio-unlock-btn').addEventListener('click', tryUnlock);
+  $('fisio-pin').addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
+  $('cfg-consulta').addEventListener('change', e => { P().ultimaConsulta = e.target.value; saveDB(); });
+  $('cfg-corte').addEventListener('change', e => { const v = Math.max(1, Math.min(9, Math.round(Number(e.target.value) || 4))); e.target.value = v; P().combinado.corte = v; saveDB(); loadFormFor(form.date); });
+  $('code-make-btn').addEventListener('click', async () => {
+    const code = makeConfigCode(); $('cfg-code-out').value = code;
+    showToast(await copyText(code) ? 'Código copiado. Cole na conversa com o paciente.' : 'Código gerado. Selecione e copie o texto.');
+  });
+  $('pro-input').addEventListener('change', async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    try { const data = parsePatientFile(await readFileText(f)); if (!data.registros.length) throw new Error('vazio'); if (!data.perfil.nome) data.perfil.nome = f.name.replace(/\.(csv|json)$/i, ''); openReport(data, false); }
+    catch (err) { console.error(err); showToast('Não consegui ler este arquivo de paciente.'); }
+  });
+  $('own-report-btn').addEventListener('click', () => { if (!DB.registros.length) { showToast('Ainda não há registros neste celular.'); return; } openReport(DB, true); });
+  $('pro-ini').addEventListener('change', renderReport); $('pro-fim').addEventListener('change', renderReport);
+  $('pro-pdf-btn').addEventListener('click', () => { const R = currentReport(); if (R) downloadReportPdf(proData, R.start, R.end); });
+}
+
+/* ---------------------------------------------------------------------
+   Navegação, modais, inicialização
+   --------------------------------------------------------------------- */
+function switchTab(tab) {
+  document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+  const map = { registrar: 'nav-reg', painel: 'nav-painel', historico: 'nav-hist', ajustes: 'nav-aj', pro: 'nav-aj', fisio: 'nav-aj' };
+  $('tab-' + tab).classList.add('active'); $(map[tab]).classList.add('active');
+  if (tab === 'registrar') { renderNotices(); renderWeekly(); }
+  if (tab === 'painel') { renderNotices(); updateDashboard(); }
+  if (tab === 'historico') renderHistoryList();
+  if (tab === 'ajustes') renderSettings();
+  if (tab === 'fisio') renderFisio();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function refreshAll() {
+  $('header-consistency').textContent = `${consistency(14)}/14 dias`;
+  renderNotices(); renderWeekly();
+  if ($('tab-painel').classList.contains('active')) updateDashboard();
+  if ($('tab-historico').classList.contains('active')) renderHistoryList();
+}
+/* Modais acessíveis: foco preso, Esc fecha (quando permitido), foco volta ao botão de origem */
+let modalReturn = null, activeModal = null;
+function focusables(root) { return [...root.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])')].filter(el => el.offsetParent !== null || el === document.activeElement); }
+function openModalEl(id, first) {
+  modalReturn = document.activeElement; activeModal = $(id);
+  activeModal.classList.add('show'); document.body.style.overflow = 'hidden';
+  document.querySelectorAll('main, nav.bottom-nav, header.app-header').forEach(el => el.setAttribute('aria-hidden', 'true'));
+  setTimeout(() => { const f = first ? $(first) : focusables(activeModal)[0]; if (f) f.focus(); }, 40);
+}
+function closeModalEl() {
+  if (!activeModal) return;
+  activeModal.classList.remove('show'); activeModal = null; document.body.style.overflow = '';
+  document.querySelectorAll('main, nav.bottom-nav, header.app-header').forEach(el => el.removeAttribute('aria-hidden'));
+  if (modalReturn && document.contains(modalReturn)) modalReturn.focus();
+}
+document.addEventListener('keydown', e => {
+  if (!activeModal) return;
+  if (e.key === 'Escape' && activeModal.id === 'app-modal') { e.preventDefault(); closeModalEl(); return; }
+  if (e.key !== 'Tab') return;
+  const f = focusables(activeModal); if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+function openDeleteModal() {
+  const n = DB.registros.length;
+  $('modal-desc').innerHTML = `Isso apaga <b>${n} ${n === 1 ? 'dia' : 'dias'} de registro</b> deste celular${DB.semanais.length ? ` e ${DB.semanais.length} ${DB.semanais.length === 1 ? 'checagem semanal' : 'checagens semanais'}` : ''}. Sem uma cópia de segurança, não dá para recuperar.`;
+  $('del-check').checked = false; $('del-confirm-btn').disabled = true;
+  openModalEl('app-modal', 'del-backup-btn');
+}
+function closeModal() { closeModalEl(); }
+let undoSnap = null, undoTimer = null, undoLeft = 0;
+function confirmDeleteAllData() {
+  if (!$('del-check').checked) return;
+  undoSnap = JSON.stringify(DB);
+  DB = blankDB(); DB.perfil = JSON.parse(undoSnap).perfil;   // mantém nome, lembrete e configuração do fisioterapeuta
+  if (!saveDB()) { DB = normalizeDB(JSON.parse(undoSnap)); undoSnap = null; return; }
+  closeModalEl(); loadFormFor(defaultFormDate()); refreshAll(); renderSettings();
+  undoLeft = 10; $('undo-msg').textContent = 'Registros apagados.'; $('undo-count').textContent = undoLeft; $('undo-btn').hidden = false; $('undo-bar').hidden = false;
+  clearInterval(undoTimer);
+  undoTimer = setInterval(() => {
+    undoLeft--; $('undo-count').textContent = undoLeft;
+    if (undoLeft <= 0) { clearInterval(undoTimer); undoSnap = null; $('undo-btn').hidden = true; $('undo-msg').textContent = 'Tudo apagado. Você pode recomeçar quando quiser.'; setTimeout(() => { $('undo-bar').hidden = true; }, 3500); }
+  }, 1000);
+}
+function undoDelete() {
+  if (!undoSnap) return;
+  clearInterval(undoTimer); DB = normalizeDB(JSON.parse(undoSnap)); undoSnap = null;
+  if (saveDB()) { $('undo-bar').hidden = true; loadFormFor(defaultFormDate()); refreshAll(); renderSettings(); showToast('Registros restaurados.'); }
+}
+function showOnboarding() {
+  let seen = false; try { seen = localStorage.getItem(ONB_KEY) === 'true'; } catch (e) { }
+  if (seen) return;
+  $('onb-nome').value = DB.perfil.nome || ''; $('onb-hora').value = DB.perfil.lembrete.hora || '21:00'; $('onb-ancora').value = DB.perfil.lembrete.ancora || '';
+  const n = installNotice(); if (n) { const el = $('onb-install'); el.innerHTML = n.replace(/^<div class="notice notice-warn">|<\/div>$/g, ''); el.style.display = 'block'; }
+  openModalEl('onboarding-modal', 'onb-nome');
+}
+function storeOnboardingFields() {
+  DB.perfil.nome = $('onb-nome').value.trim(); DB.perfil.lembrete.hora = $('onb-hora').value || '21:00'; DB.perfil.lembrete.ancora = $('onb-ancora').value.trim(); saveDB();
+}
+function acceptOnboarding() {
+  storeOnboardingFields();
+  try { localStorage.setItem(ONB_KEY, 'true'); } catch (e) { }
+  closeModalEl(); refreshAll(); loadFormFor(form.date || defaultFormDate());
+}
+
+/* App retomado do segundo plano (PWA): se o dia mudou, reabre o formulário no dia certo.
+   Só troca quando não há respostas em andamento, para não descartar nada que o paciente esteja digitando. */
+let lastDefaultDate = null;
+function onResume() {
+  if (document.visibilityState && document.visibilityState !== 'visible') return;
+  const d = defaultFormDate();
+  if (d === lastDefaultDate) return;
+  lastDefaultDate = d;
+  const inProgress = FLOW.mode === 'weekly' ? Object.keys(wForm.itens).length > 0
+    : FLOW.screen === 'q' && !recordOn(form.date) && (Object.keys(form.ans).length > 0 || isNum(form.pain) || form.tags.size > 0 || (form.nota || '').trim());
+  if (!inProgress && form.date !== d) loadFormFor(d);
+  else renderFlow();
+  refreshAll();
+}
+document.addEventListener('visibilitychange', onResume);
+window.addEventListener('focus', onResume);
+window.addEventListener('pageshow', onResume);
+
+document.addEventListener('DOMContentLoaded', () => {
+  $('send-btn').addEventListener('click', sendToPhysio);
+  $('export-csv-btn').addEventListener('click', exportCSV);
+  $('hist-backup-btn').addEventListener('click', doBackup);
+  $('open-delete-btn').addEventListener('click', openDeleteModal);
+  $('del-check').addEventListener('change', e => { $('del-confirm-btn').disabled = !e.target.checked; });
+  $('del-confirm-btn').addEventListener('click', confirmDeleteAllData);
+  $('del-backup-btn').addEventListener('click', () => { closeModalEl(); doBackup(); });
+  $('del-cancel-btn').addEventListener('click', closeModalEl);
+  $('app-modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModalEl(); });
+  $('undo-btn').addEventListener('click', undoDelete);
+  $('onb-ics').addEventListener('click', () => { storeOnboardingFields(); downloadICS(); });
+  bindSettings();
+  lastDefaultDate = defaultFormDate();
+  loadFormFor(lastDefaultDate);
+  refreshAll();
+  showOnboarding();
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+});
+
+</script>
+</body>
+</html>

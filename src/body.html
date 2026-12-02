@@ -1,0 +1,314 @@
+<header class="app-header">
+  <div class="header-content">
+    <div class="header-brand-wrap">
+      <div class="brand-logo-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <line x1="4" y1="12" x2="4" y2="12" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+          <line x1="8" y1="8" x2="8" y2="16" stroke="#10B981" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="12" y1="4" x2="12" y2="20" stroke="#10B981" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="16" y1="7" x2="16" y2="17" stroke="#10B981" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="20" y1="10" x2="20" y2="14" stroke="#10B981" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">MonitoraDOR</h1>
+        <p class="brand-subtitle">Sua segurança, registrada todos os dias</p>
+        <p class="brand-creator">Criado por Tiago Batschauer, MSc — Fisioterapeuta, Biólogo e Neurocientista</p>
+      </div>
+    </div>
+    <div class="header-badge" title="Dias com registro nos últimos 14 dias">
+      <span id="header-consistency">0/14 dias</span>
+    </div>
+  </div>
+</header>
+
+<main class="app-container">
+
+  <!-- ===================== REGISTRAR ===================== -->
+  <section id="tab-registrar" class="tab-pane active" aria-labelledby="nav-reg">
+    <div id="notices-registrar"></div>
+    <div id="flow" class="flow" aria-live="off"></div>
+  </section>
+
+  <!-- ===================== PAINEL ===================== -->
+  <section id="tab-painel" class="tab-pane" aria-labelledby="nav-painel">
+    <div id="notices-painel"></div>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-icon">📅</div>
+        <div>
+          <div id="dash-consistency" class="stat-val">0 de 14</div>
+          <div class="stat-label">dias registrados nas últimas 2 semanas</div>
+        </div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-icon">📋</div>
+        <div>
+          <div id="dash-total" class="stat-val">0</div>
+          <div class="stat-label">registros no total</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="dash-focus"></div>
+    <div id="dash-week"></div>
+
+    <div class="dash-card">
+      <div class="dash-header-row">
+        <div>
+          <h2 class="dash-title">Sua dor nas últimas 4 semanas</h2>
+          <p class="dash-sub">Cada ponto é um dia. Espaço vazio = dia sem registro. Toque no gráfico para ver o dia.</p>
+        </div>
+      </div>
+      <svg id="pain-trend-svg" viewBox="0 0 320 210" style="display:block;max-width:100%;overflow:visible" role="img" aria-label="Gráfico da dor nas últimas 4 semanas"></svg>
+    </div>
+
+    <div id="dash-psfs"></div>
+  </section>
+
+  <!-- ===================== HISTÓRICO ===================== -->
+  <section id="tab-historico" class="tab-pane" aria-labelledby="nav-hist">
+    <div class="history-toolbar">
+      <div>
+        <span style="font-size: 0.85rem; font-weight: 700; color: #374151;">Seus registros</span>
+        <div style="font-size: 0.72rem; color: #6b7280;" id="hist-count-label">0 registros</div>
+      </div>
+    </div>
+    <div class="dash-card send-card">
+      <button type="button" id="send-btn" class="submit-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        Enviar ao fisioterapeuta
+      </button>
+      <p class="dash-sub" style="margin-top:10px">Escolha o WhatsApp ou e-mail do seu fisioterapeuta. Vai um PDF para ler e um arquivo de dados.</p>
+      <details class="more-opts">
+        <summary>Mais opções</summary>
+        <div class="btn-col" style="margin-top:10px">
+          <button type="button" id="export-csv-btn" class="export-btn">Baixar planilha (CSV)</button>
+          <button type="button" id="hist-backup-btn" class="export-btn">Salvar cópia no celular</button>
+        </div>
+      </details>
+    </div>
+    <div id="history-list"></div>
+  </section>
+
+  <!-- ===================== AJUSTES (paciente) ===================== -->
+  <section id="tab-ajustes" class="tab-pane" aria-labelledby="nav-aj">
+    <div class="dash-card">
+      <h2 class="dash-title" style="margin-bottom:12px">Seu nome</h2>
+      <div class="field">
+        <label for="cfg-nome">Nome ou iniciais</label>
+        <input id="cfg-nome" class="text-input" maxlength="40" autocomplete="off">
+        <div class="help">Aparece no arquivo e no relatório, para o fisioterapeuta saber de quem é.</div>
+      </div>
+    </div>
+
+    <div class="dash-card">
+      <h2 class="dash-title" style="margin-bottom:6px">Lembrete diário</h2>
+      <p class="dash-sub" style="margin-bottom:14px">O lembrete mais confiável é um evento repetido no calendário do seu celular.</p>
+      <div class="field">
+        <label for="cfg-hora">Horário</label>
+        <input id="cfg-hora" type="time" class="text-input" value="21:00">
+      </div>
+      <div class="field">
+        <label for="cfg-ancora">Vou registrar logo depois de…</label>
+        <input id="cfg-ancora" class="text-input" maxlength="60" placeholder="Ex.: escovar os dentes à noite">
+        <div class="help">Ligar o registro a algo que você já faz todo dia ajuda a criar o hábito.</div>
+      </div>
+      <button type="button" class="export-btn export-btn-secondary" id="ics-btn" style="width:100%;justify-content:center;min-height:44px">Adicionar lembrete ao calendário</button>
+    </div>
+
+    <div class="dash-card">
+      <h2 class="dash-title" style="margin-bottom:12px">Seus dados</h2>
+      <div id="storage-status"></div>
+      <div class="btn-col">
+        <button type="button" class="export-btn export-btn-secondary" id="backup-btn">Salvar cópia de segurança</button>
+        <label class="export-btn" style="width:100%;justify-content:center;min-height:44px">
+          Restaurar uma cópia
+          <input type="file" id="restore-input" accept=".json,application/json" class="sr-only">
+        </label>
+      </div>
+      <p class="dash-sub" style="margin-top:10px">Restaurar junta a cópia com o que já existe neste celular. Nada é apagado.</p>
+    </div>
+
+    <div class="dash-card">
+      <h2 class="dash-title" style="margin-bottom:6px">Recebi um código do meu fisioterapeuta</h2>
+      <p class="dash-sub" style="margin-bottom:12px">Cole o código que seu fisioterapeuta enviou. O app se ajusta ao seu tratamento.</p>
+      <textarea id="code-in" class="text-area" placeholder="MDOR-..." autocomplete="off" spellcheck="false"></textarea>
+      <button type="button" class="export-btn export-btn-secondary" id="code-apply-btn" style="width:100%;justify-content:center;min-height:44px;margin-top:8px">Aplicar código</button>
+    </div>
+
+    <div class="history-danger-zone" style="justify-content:space-between">
+      <button type="button" class="delete-btn" id="fisio-open-btn" style="color:#475569;border-color:#e2e8f0">Área do fisioterapeuta</button>
+      <button type="button" class="delete-btn" id="open-delete-btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        Apagar meus dados
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================== ÁREA DO FISIOTERAPEUTA (código) ===================== -->
+  <section id="tab-fisio" class="tab-pane">
+    <div id="fisio-lock" class="dash-card">
+      <h2 class="dash-title" style="margin-bottom:6px">Área do fisioterapeuta</h2>
+      <p class="dash-sub" style="margin-bottom:14px">Digite o código de 4 dígitos.</p>
+      <input id="fisio-pin" class="text-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="letter-spacing:0.4em;text-align:center;font-size:20px">
+      <div class="btn-col" style="margin-top:10px">
+        <button type="button" class="export-btn export-btn-secondary" id="fisio-unlock-btn">Entrar</button>
+        <button type="button" class="export-btn" onclick="switchTab('ajustes')">Voltar</button>
+      </div>
+    </div>
+
+    <div id="fisio-body" style="display:none">
+      <div class="dash-card">
+        <div class="dash-header-row">
+          <h2 class="dash-title">Configuração do paciente</h2>
+          <button type="button" class="export-btn" onclick="lockFisio()">Sair</button>
+        </div>
+        <div class="field">
+          <label for="cfg-consulta">Data da última consulta</label>
+          <input id="cfg-consulta" type="date" class="text-input">
+          <div class="help">O relatório cobre o período desde essa data.</div>
+        </div>
+        <div class="field">
+          <label for="cfg-corte">Ponto de corte da dor durante o exercício (0–10)</label>
+          <input id="cfg-corte" type="number" min="1" max="9" step="1" class="text-input" value="4">
+          <div class="help">Usado na pergunta "A dor passou de … em algum momento do exercício?".</div>
+        </div>
+        <div class="field">
+          <label>Foco das próximas semanas (até 2)</label>
+          <div class="chip-row" id="cfg-focos"></div>
+        </div>
+        <div class="field">
+          <label>Com que frequência perguntar cada item</label>
+          <div id="cfg-modos"></div>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <h2 class="dash-title" style="margin-bottom:6px">Código de configuração (teleconsulta)</h2>
+        <p class="dash-sub" style="margin-bottom:12px">Gera um código com a configuração acima. Envie ao paciente; ele cola em Ajustes → "Recebi um código do meu fisioterapeuta".</p>
+        <button type="button" class="export-btn export-btn-secondary" id="code-make-btn" style="width:100%;justify-content:center;min-height:44px">Gerar e copiar código</button>
+        <textarea id="cfg-code-out" class="text-area" readonly style="margin-top:8px;font-size:12px" placeholder="O código aparece aqui."></textarea>
+      </div>
+
+      <div class="dash-card">
+        <h2 class="dash-title" style="margin-bottom:6px">Relatórios</h2>
+        <p class="dash-sub" style="margin-bottom:12px">Abra o arquivo que o paciente enviou (.json ou .csv). O arquivo é só lido: nada é salvo neste celular.</p>
+        <div class="btn-col">
+          <label class="export-btn" style="width:100%;justify-content:center;min-height:44px">
+            Abrir arquivo de paciente
+            <input type="file" id="pro-input" accept=".json,.csv,application/json,text/csv" class="sr-only">
+          </label>
+          <button type="button" class="export-btn" id="own-report-btn">Relatório dos dados deste celular</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RELATÓRIO (profissional) ===================== -->
+  <section id="tab-pro" class="tab-pane">
+    <div class="dash-card">
+      <div class="dash-header-row">
+        <div>
+          <h2 class="dash-title" id="pro-title">Relatório</h2>
+          <p class="dash-sub" id="pro-sub"></p>
+        </div>
+        <button type="button" class="export-btn" onclick="switchTab('fisio')">Voltar</button>
+      </div>
+      <div class="pro-head">
+        <div class="field"><label for="pro-ini">De</label><input type="date" id="pro-ini" class="text-input"></div>
+        <div class="field"><label for="pro-fim">Até</label><input type="date" id="pro-fim" class="text-input"></div>
+      </div>
+      <button type="button" class="export-btn export-btn-secondary" id="pro-pdf-btn" style="width:100%;justify-content:center;min-height:44px">Baixar este relatório em PDF</button>
+    </div>
+    <div class="dash-card report" id="pro-report"></div>
+  </section>
+
+  <footer class="app-footer">
+    <p class="footer-creator">Criado por Tiago Batschauer, MSc — Fisioterapeuta, Biólogo e Neurocientista</p>
+    <p class="footer-crefito">CREFITO 395.368-F</p>
+    <a href="https://instagram.com/combatedor" target="_blank" rel="noopener noreferrer" class="footer-instagram" title="Acessar Instagram @combatedor">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+      <span>@combatedor</span>
+    </a>
+    <div class="footer-notice-divider" aria-hidden="true"></div>
+    <p class="footer-disclaimer">
+      Ferramenta complementar de acompanhamento e educação em dor. Não substitui avaliação, diagnóstico ou tratamento profissional. Uso pessoal, sob orientação do seu fisioterapeuta.
+      Seus registros ficam apenas neste aparelho e só saem dele quando você envia um arquivo. Para exibir as fontes, o app acessa o Google Fonts, que recebe dados técnicos de acesso, nunca os seus registros.
+    </p>
+    <p style="font-size: 0.8125rem; color: #64748b; margin: 10px auto 0; text-align: center; line-height: 1.4; max-width: 520px;">
+      © 2026 Tiago Batschauer, MSc. Uso pessoal e intransferível. Vedada a cópia, reprodução e redistribuição. · v2.4.1
+    </p>
+  </footer>
+</main>
+
+<nav class="bottom-nav">
+  <button type="button" id="nav-reg" class="nav-btn active" onclick="switchTab('registrar')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    <span>Registrar</span>
+  </button>
+  <button type="button" id="nav-painel" class="nav-btn" onclick="switchTab('painel')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <span>Painel</span>
+  </button>
+  <button type="button" id="nav-hist" class="nav-btn" onclick="switchTab('historico')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <span>Histórico</span>
+  </button>
+  <button type="button" id="nav-aj" class="nav-btn" onclick="switchTab('ajustes')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <span>Ajustes</span>
+  </button>
+</nav>
+
+<div id="toast-el" class="toast" role="status" aria-live="polite"><span id="toast-msg"></span></div>
+
+<!-- Primeira abertura -->
+<div id="onboarding-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
+  <div class="onboarding-box">
+    <div class="onboarding-icon-wrap" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+    </div>
+    <h2 id="onboarding-title" class="onboarding-title">Antes de começar</h2>
+    <p class="onboarding-desc" style="margin-bottom: 12px;">
+      O MonitoraDOR apoia o seu tratamento, sem substituir a avaliação e as orientações do seu fisioterapeuta. Ele não faz diagnóstico nem previsões: registra a sua percepção sobre o dia para, junto com o fisioterapeuta, entendermos o que costuma acompanhar os dias melhores e os piores.
+      Seus registros ficam só neste aparelho. Eles saem dele apenas quando você envia um arquivo.
+    </p>
+    <div id="onb-install" class="notice notice-warn" style="text-align:left;display:none"></div>
+    <div style="text-align:left">
+      <div class="field"><label for="onb-nome">Seu nome ou iniciais</label><input id="onb-nome" class="text-input" maxlength="40" autocomplete="off"></div>
+      <div class="field"><label for="onb-hora">Que horas você vai registrar?</label><input id="onb-hora" type="time" class="text-input" value="21:00"></div>
+      <div class="field"><label for="onb-ancora">Logo depois de…</label><input id="onb-ancora" class="text-input" maxlength="60" placeholder="Ex.: escovar os dentes à noite"></div>
+    </div>
+    <div style="border-top: 1px solid #f1f5f9; padding-top: 11px; margin-bottom: 16px; font-size: 0.8125rem; line-height: 1.45; color: #64748b; text-align: left;">
+      © 2026 Tiago Batschauer, MSc. Aplicativo e conteúdo protegidos por direitos autorais. Uso pessoal e intransferível; vedada a cópia, reprodução, engenharia reversa e redistribuição, total ou parcial.
+    </div>
+    <div class="onboarding-actions">
+      <button type="button" class="export-btn export-btn-secondary" id="onb-ics" style="width:100%;justify-content:center;min-height:46px">Adicionar lembrete ao calendário</button>
+      <button type="button" id="onboarding-ack-btn" class="onboarding-btn-ack" onclick="acceptOnboarding()">Começar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Apagar -->
+<div id="app-modal" class="modal-overlay">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <div class="modal-icon-wrap" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </div>
+    <h3 id="modal-title" class="modal-title">Apagar todos os registros?</h3>
+    <p class="modal-desc" id="modal-desc"></p>
+    <label class="check-row"><input type="checkbox" id="del-check"> <span>Entendo que não dá para desfazer depois de 10 segundos.</span></label>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn-keep" id="del-backup-btn">Salvar cópia antes</button>
+      <button type="button" class="modal-btn-delete" id="del-confirm-btn" disabled>Apagar tudo</button>
+      <button type="button" class="link-btn" id="del-cancel-btn">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div id="undo-bar" class="undo-bar" role="status" aria-live="polite" hidden>
+  <span id="undo-msg">Registros apagados.</span>
+  <button type="button" id="undo-btn" class="undo-btn">Desfazer (<span id="undo-count">10</span>)</button>
+</div>
