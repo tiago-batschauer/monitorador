@@ -1048,7 +1048,7 @@ function reportPdf(R) {
     doc.h2('Marcadores e notas');
     doc.table(['Data', 'Dor', 'Marcadores / nota'], R.events.map(r => [br(r.data), isNum(r.dor) ? r.dor : '–', [(r.tags || []).map(t => TAG[t] || t).join(', '), r.nota ? `“${r.nota}”` : ''].filter(Boolean).join(' · ')]), [0.16, 0.08, 0.76], { leftCols: [2] });
   }
-  const pages = doc.finish(['Ferramenta complementar de acompanhamento. Não substitui avaliação, diagnóstico ou tratamento profissional.', 'MonitoraDOR · Tiago Batschauer, MSc · CREFITO 395.368-F · @combatedor']);
+  const pages = doc.finish(['Ferramenta complementar de acompanhamento. Não substitui avaliação, diagnóstico ou tratamento profissional.', 'MonitoraDOR · Tiago Batschauer, MSc · CREFITO 365.398-F · @combatedor']);
   return buildPdf(pages);
 }
 async function downloadReportPdf(data, start, end) {

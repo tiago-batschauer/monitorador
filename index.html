@@ -574,7 +574,7 @@ body{font-family:var(--font-family);background-color:var(--bg-page);color:#1e293
 
   <footer class="app-footer">
     <p class="footer-creator">Criado por Tiago Batschauer, MSc — Fisioterapeuta, Biólogo e Neurocientista</p>
-    <p class="footer-crefito">CREFITO 395.368-F</p>
+    <p class="footer-crefito">CREFITO 365.398-F</p>
     <a href="https://instagram.com/combatedor" target="_blank" rel="noopener noreferrer" class="footer-instagram" title="Acessar Instagram @combatedor">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
       <span>@combatedor</span>
@@ -585,7 +585,7 @@ body{font-family:var(--font-family);background-color:var(--bg-page);color:#1e293
       Seus registros ficam apenas neste aparelho e só saem dele quando você envia um arquivo. Para exibir as fontes, o app acessa o Google Fonts, que recebe dados técnicos de acesso, nunca os seus registros.
     </p>
     <p style="font-size: 0.8125rem; color: #64748b; margin: 10px auto 0; text-align: center; line-height: 1.4; max-width: 520px;">
-      © 2026 Tiago Batschauer, MSc. Uso pessoal e intransferível. Vedada a cópia, reprodução e redistribuição. · v2.4.2
+      © 2026 Tiago Batschauer, MSc. Uso pessoal e intransferível. Vedada a cópia, reprodução e redistribuição. · v2.4.3
     </p>
   </footer>
 </main>
@@ -1711,7 +1711,7 @@ function reportPdf(R) {
     doc.h2('Marcadores e notas');
     doc.table(['Data', 'Dor', 'Marcadores / nota'], R.events.map(r => [br(r.data), isNum(r.dor) ? r.dor : '–', [(r.tags || []).map(t => TAG[t] || t).join(', '), r.nota ? `“${r.nota}”` : ''].filter(Boolean).join(' · ')]), [0.16, 0.08, 0.76], { leftCols: [2] });
   }
-  const pages = doc.finish(['Ferramenta complementar de acompanhamento. Não substitui avaliação, diagnóstico ou tratamento profissional.', 'MonitoraDOR · Tiago Batschauer, MSc · CREFITO 395.368-F · @combatedor']);
+  const pages = doc.finish(['Ferramenta complementar de acompanhamento. Não substitui avaliação, diagnóstico ou tratamento profissional.', 'MonitoraDOR · Tiago Batschauer, MSc · CREFITO 365.398-F · @combatedor']);
   return buildPdf(pages);
 }
 async function downloadReportPdf(data, start, end) {
